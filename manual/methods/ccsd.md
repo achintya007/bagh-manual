@@ -55,7 +55,10 @@ amplitude change, number of DIIS vectors) and the converged energies.
   threshold `cd_threshold`) use 3-centre factors $L^P_{pq}$ in place of the
   four-index integrals, as BAGH 0.x does: $(ia|bc)$ and $(ab|cd)$ are never formed
   or stored, and every term that needs them is evaluated from $L_{ov}$ and $L_{vv}$.
-  Disk and memory then grow only as $N_\mathrm{aux} v^2$ instead of $v^4$. Cholesky
+  Disk and memory then grow only as $N_\mathrm{aux} v^2$ instead of $v^4$. The
+  particle-particle ladder builds $(ac|bd)$ (with $t_1$-dressed factors) for a batch
+  of $a$ at a time and multiplies it into $\tau$, at a cost of
+  $(N_\mathrm{aux} + o^2)\,v^4$ per iteration. Cholesky
   CCSD tends to the exact-integral result as `cd_threshold` is lowered (water,
   cc-pVDZ: $3\times10^{-7}$ $E_h$ at $10^{-4}$, $2\times10^{-9}$ $E_h$ at $10^{-7}$).
 - Memory follows the [incore level](../run_settings.md), chosen automatically from
