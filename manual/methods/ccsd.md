@@ -3,8 +3,13 @@
 ## What it computes
 
 Coupled-cluster singles and doubles (CCSD) correlation energy for a closed-shell
-RHF reference, with the spin-adapted closed-shell equations. The iterations
-start from MP2 amplitudes, whose energy is printed as well.
+reference:
+
+- RHF (non-relativistic or SFX2C1e): spin-adapted closed-shell equations;
+- DHF (four-component Dirac-Coulomb, positive-energy spinors) and X2CAMF
+  (two-component): spin-orbital equations over Kramers-paired spinors, complex.
+
+The iterations start from MP2 amplitudes, whose energy is printed as well.
 
 ## Theory and references
 
@@ -13,12 +18,22 @@ E_\mathrm{CCSD} = \sum_{ijab} \tau_{ij}^{ab}\left[2(ia|jb) - (ib|ja)\right],
 \qquad \tau_{ij}^{ab} = t_{ij}^{ab} + t_i^a t_j^b ,
 $$
 
-with the amplitude equations in the spin-adapted form of BAGH 0.x / pyscf.
+with the amplitude equations in the spin-adapted form of BAGH 0.x / pyscf (RHF),
+and, for spinor references,
+
+$$
+E_\mathrm{CCSD} = \tfrac14 \sum_{ijab} \langle ij\|ab\rangle t_{ij}^{ab}
+ + \tfrac12 \sum_{ijab} \langle ij\|ab\rangle t_i^a t_j^b
+$$
+
+with the spin-orbital equations of Stanton, Gauss, Watts and Bartlett.
 
 - G. D. Purvis III and R. J. Bartlett, *J. Chem. Phys.* **76**, 1910 (1982).
 - S. Hirata, P.-D. Fan, A. A. Auer, M. Nooijen and P. Piecuch, *J. Chem. Phys.*
   **121**, 12197 (2004); spin-adapted equations as in S. Hirata *et al.*,
   *J. Chem. Phys.* **120**, 2581 (2004).
+- J. F. Stanton, J. Gauss, J. D. Watts and R. J. Bartlett, *J. Chem. Phys.* **94**,
+  4334 (1991) (spin-orbital CCSD, used for spinor references).
 - DIIS: P. Pulay, *Chem. Phys. Lett.* **73**, 393 (1980).
 
 ## Supported cases
@@ -26,9 +41,9 @@ with the amplitude equations in the spin-adapted form of BAGH 0.x / pyscf.
 <!-- GENERATED:method:CCSD -->
 |  |  |
 |---|---|
-| References | RHF |
-| Hamiltonians | RHF: nonrel, sfx2c1e |
-| Integrals | RHF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
 | Incore levels | 2, 3, 4, 5 |
 | Properties | none yet |
 <!-- END GENERATED -->
@@ -80,6 +95,10 @@ amplitude change, number of DIIS vectors) and the converged energies.
 
 ## Limitations
 
-- RHF reference only for now (spinor references: to come).
+- RI for DHF uses one auxiliary basis for the large and small components; its
+  error is that of RI with the chosen `auxbasis` (Cholesky converges to the exact
+  integrals as `cd_threshold` is lowered).
+- Spinor CCSD runs in complex arithmetic and does not yet use Kramers or point-group
+  symmetry.
 - At `incore 2` the work arrays of one iteration (about a dozen arrays of the
   size of the amplitudes) are still in memory.
