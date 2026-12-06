@@ -23,6 +23,7 @@ input/keywords
 run_settings
 references
 integrals
+symmetry
 methods/index
 properties
 visualisation

@@ -34,6 +34,14 @@ Every keyword can be given as a one-line `%keyword value` or inside any
 | `multiplicity` | int | `1` | Spin multiplicity, from the `*xyz` line. |
 | `geometry` | str |  | Atoms and coordinates, from the `*xyz` block. |
 
+## Symmetry
+
+| Keyword | Type / values | Default | Meaning |
+|---|---|---|---|
+| `symmetry` | `none`, `auto`, `c1`, `ci`, `cs`, `c2`, `c2v`, `c2h`, `d2`, `d2h` | `none` | Abelian point-group symmetry of the orbitals. `auto`: the largest group usable for the reference (RHF: D2h or a subgroup; spinors: C2h*, C2*, Cs* or Ci*, and m_j with parity for atoms and linear molecules). A group name selects a subgroup of the one found. `none`: no symmetry. With symmetry the molecule is placed in the symmetry frame (printed). Also `! SYM` (auto) and `! NOSYM`. |
+| `symmetry_tol` | float | `1e-06` | Largest symmetry error accepted in the SCF orbitals (deviation of a symmetry label, Fock matrix element between symmetry blocks); larger stops the run. |
+| `occupation` | str |  | RHF with symmetry: doubly occupied orbitals per irrep, e.g. `A1 3 B1 1 B2 1` (irreps not given are filled by the aufbau principle). Empty: aufbau. |
+
 ## SCF
 
 | Keyword | Type / values | Default | Meaning |

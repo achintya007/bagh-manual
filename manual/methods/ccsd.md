@@ -46,6 +46,7 @@ with the spin-orbital equations of Stanton, Gauss, Watts and Bartlett.
 | Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
 | Incore levels | 2, 3, 4, 5 |
 | Properties | none yet |
+| Symmetry | symmetry-adapted orbitals; method runs without symmetry (C1) |
 <!-- END GENERATED -->
 
 ## Keywords used
@@ -98,7 +99,8 @@ amplitude change, number of DIIS vectors) and the converged energies.
 - RI for DHF uses one auxiliary basis for the large and small components; its
   error is that of RI with the chosen `auxbasis` (Cholesky converges to the exact
   integrals as `cd_threshold` is lowered).
-- Spinor CCSD runs in complex arithmetic and does not yet use Kramers or point-group
-  symmetry.
+- CCSD does not yet use point-group symmetry blocks (with `symmetry auto` it runs on
+  symmetry-adapted orbitals without symmetry, see [Symmetry](../symmetry.md)); spinor
+  CCSD runs in complex arithmetic and does not use Kramers symmetry.
 - At `incore 2` the work arrays of one iteration (about a dozen arrays of the
   size of the amplitudes) are still in memory.

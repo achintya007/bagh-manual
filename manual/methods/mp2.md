@@ -51,6 +51,7 @@ reported (no spin components).
 | Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
 | Incore levels | 2, 3, 4, 5 |
 | Properties | none yet |
+| Symmetry | symmetry-adapted orbitals; method runs without symmetry (C1) |
 <!-- END GENERATED -->
 
 ## Keywords used
