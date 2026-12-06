@@ -53,11 +53,16 @@ mirror operations is used.
 
 ## Correlated methods
 
-The correlated methods do not yet use the symmetry blocks: with `symmetry auto` they
-run on the symmetry-adapted orbitals without symmetry (the output says so), with
-exactly the same energy as without symmetry. Methods will get symmetry kernels one by
-one; the [methods overview](methods/index.md) will list them. A group name together with
-a correlated method is refused until that method has a symmetry kernel.
+Methods with a symmetry kernel (so far MP2, with every reference and with exact, RI
+and Cholesky integrals) store and use only the integral blocks symmetry allows; for
+water in C2v that is about a quarter of (ia|jb), for N2 in D2h about a seventh. The
+energy is the same as without symmetry.
+
+The other correlated methods do not yet use the symmetry blocks: with `symmetry auto`
+they run on the symmetry-adapted orbitals without symmetry (the output says so), with
+exactly the same energy. A group name together with such a method is refused until it
+has a symmetry kernel. The [methods overview](methods/index.md) lists which methods
+have one.
 
 ## Keywords
 
