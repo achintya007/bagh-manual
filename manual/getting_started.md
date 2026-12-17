@@ -11,11 +11,12 @@ Save this as `water_mp2.inp`:
 and run
 
 ```bash
-bagh water_mp2.inp
+bagh water_mp2.inp > water_mp2.out
 ```
 
-(or `python -m bagh water_mp2.inp`). The input format is explained in
-[Input format](input/format.md).
+As with ORCA, the program is run with the input file as its only argument and
+writes its output to the terminal (redirected to `water_mp2.out` here); the other
+files of the job (results file, Molden file) are written in the current directory. The input format is explained in [Input format](input/format.md).
 
 ## Output
 

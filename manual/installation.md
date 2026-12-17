@@ -20,3 +20,13 @@ pip install bagh-<version>-<platform>.whl
 
 Runtime dependencies (installed automatically): numpy, h5py, pyscf, pyyaml.
 X2CAMF calculations also need socutils (with its bundled X2CAMF library).
+
+Installing puts the `bagh` command on the `PATH` (if you install into a virtual
+environment, add its `bin` directory to `PATH`). Every calculation is then run with
+that command and an input file, as with ORCA:
+
+```bash
+bagh water_mp2.inp > water_mp2.out
+```
+
+See [Getting started](getting_started.md).

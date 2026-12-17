@@ -1,5 +1,9 @@
 # Using BAGH from Python
 
+Calculations are run with the `bagh` command ([Getting started](getting_started.md));
+nothing on this page is needed for that. For scripted workflows (loops over
+molecules, basis sets or settings) the driver can also be called from Python:
+
 ```python
 from bagh.frontend.input_parser import parse_text
 from bagh.frontend.driver import run

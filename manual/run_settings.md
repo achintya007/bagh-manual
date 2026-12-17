@@ -34,10 +34,10 @@ Higher levels are faster and need more memory:
 <!-- GENERATED:incore-levels -->
 | incore | What is kept on disk (everything else is in memory) |
 |---|---|
-| `5` | Everything in memory. |
-| `4` | On disk: vvvv integrals; amplitudes of rank higher than doubles (triples and beyond). |
-| `3` | On disk: vvvv integrals; ovvv integrals; amplitudes of rank higher than doubles (triples and beyond). |
-| `2` | On disk: vvvv integrals; ovvv integrals; ovov integrals; ovvo integrals; 3-centre factors in the AO basis (RI integrals or Cholesky vectors); vv block of the MO 3-centre factors (L_vv); all amplitudes. |
+| `5` | On disk: 3-centre factors in the AO basis (RI integrals or Cholesky vectors). |
+| `4` | On disk: 3-centre factors in the AO basis (RI integrals or Cholesky vectors); vvvv integrals; amplitudes of rank higher than doubles (triples and beyond). |
+| `3` | On disk: 3-centre factors in the AO basis (RI integrals or Cholesky vectors); vvvv integrals; ovvv integrals; amplitudes of rank higher than doubles (triples and beyond). |
+| `2` | On disk: 3-centre factors in the AO basis (RI integrals or Cholesky vectors); vvvv integrals; ovvv integrals; ovov integrals; ovvo integrals; vv block of the MO 3-centre factors (L_vv); all amplitudes. |
 <!-- END GENERATED -->
 
 By default BAGH estimates the memory each level needs and **chooses the highest

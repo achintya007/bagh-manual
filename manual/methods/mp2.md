@@ -50,7 +50,8 @@ reported (no spin components).
 | Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
 | Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
 | Incore levels | 2, 3, 4, 5 |
-| Properties | none yet |
+| Properties | dipole |
+| Analytic gradients | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
 | Symmetry | symmetry kernel |
 <!-- END GENERATED -->
 
@@ -88,4 +89,6 @@ vectors and the SCF is exact. See [Integral approximations](../integrals.md).
 
 - RHF, DHF and X2CAMF references (UHF and GHF: not yet ported).
 - DHF: Dirac–Coulomb only (no Gaunt/Breit).
-- No gradients or relaxed densities yet.
+- Analytic gradients and geometry optimisation: RHF with exact or RI integrals
+  (see [Gradients and geometry optimisation](../gradients.md)); not yet for DHF,
+  X2CAMF or Cholesky integrals.

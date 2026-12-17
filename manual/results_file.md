@@ -24,7 +24,27 @@ was chosen (`input`, `matching`, `fallback`, `generated`) and the number of
 auxiliary functions (`naux`).
 
 `files` lists the files written for visualisation (Molden, cube; see
-[Visualising orbitals](visualisation.md)).
+[Visualising orbitals](visualisation.md)) and, for geometry optimisations, the
+trajectory `<job>.opt.xyz`.
+
+`input.task` is `energy`, `gradient` or `geomopt`. With `task gradient` (and for the
+last cycle of `task geomopt`) each result has `gradient`: the nuclear gradient
+$dE/dR$ in hartree/bohr, one `[x, y, z]` row per atom in input order (in the
+input frame, also with `symmetry`). With `dipole` each result has `properties`:
+`dipole` (HF) or `dipole_unrelaxed` / `dipole_relaxed`, `[x, y, z]` in $e a_0$
+(see [Properties](properties.md)). With `polar` an EE-ADC(2) result has
+`polarizabilities`, one entry per state: `state` (`"ground"` or the root number),
+`energy` (excited states, Eh), `frequencies` (Eh), `damping` (Eh), `alpha`
+(`[frequency][3][3]`, a.u.), `alpha_imag` (with damping), and `degenerate_roots` when
+averaged over a degenerate set. A geometry optimisation adds
+
+```text
+"optimization": {"converged": true, "cycles": 5, "convergence": "normal",
+                 "energies": [...], "max_gradient": [...],
+                 "final_geometry_angstrom": [["O", x, y, z], ...]}
+```
+
+with `scf` and `results` those of the final geometry.
 
 Energies are in hartree. `schema_version` changes only when existing fields
 change meaning or are removed.

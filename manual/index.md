@@ -10,6 +10,7 @@ two- and four-component relativistic Hamiltonians.
 - Looking up a keyword: [Keywords](input/keywords.md) (complete, generated from the code).
 - Choosing a method: [Methods overview](methods/index.md) shows which method works
   with which reference, integral approximation and property.
+- Forces and optimised structures: [Gradients and geometry optimisation](gradients.md).
 - Running large jobs: [Run settings](run_settings.md) (memory, disk, threads).
 
 ```{toctree}
@@ -25,6 +26,7 @@ references
 integrals
 symmetry
 methods/index
+gradients
 properties
 visualisation
 results_file

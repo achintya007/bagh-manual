@@ -53,12 +53,29 @@ mirror operations is used.
 
 ## Correlated methods
 
-Methods with a symmetry kernel (so far MP2, with every reference and with exact, RI
-and Cholesky integrals) store and use only the integral blocks symmetry allows; for
-water in C2v that is about a quarter of (ia|jb), for N2 in D2h about a seventh. The
-energy is the same as without symmetry.
+Methods with a symmetry kernel (so far MP2, CCSD, CCSD(T) and ADC(2), with every
+reference and with exact, RI and Cholesky integrals) store and use only the integral and amplitude
+blocks symmetry allows; for water in C2v that is about a quarter of (ia|jb), for N2 in
+D2h about a seventh. The (T) correction computes, for each occupied triple, only the
+virtual triples symmetry allows. The energy is the same as without symmetry. CCSD and
+CCSD(T) gradients and dipoles also solve the $\Lambda$ equations and build the
+densities in symmetry blocks (with the (T) terms, computed per pair of occupied orbitals
+the same way); the orbital response and the derivative integrals do not use the blocks
+yet (the output says so).
 
-The other correlated methods do not yet use the symmetry blocks: with `symmetry auto`
+With RI or Cholesky integrals CCSD rotates the auxiliary index of the 3-centre
+factors so that each vector carries one symmetry label (the integrals are unchanged),
+and stores the factors in symmetry blocks too (for atoms and linear molecules with a
+spinor reference the rotation is complex). For Cholesky integrals this needs a
+decomposition that is itself symmetric: with symmetry, the images of each pivot pair
+under the group are decomposed right after it. The pivots, and so the Cholesky
+integrals, can then differ slightly from those of the same molecule without symmetry
+(within the accuracy set by `cd_threshold`; the Cholesky integrals without symmetry
+also depend on the orientation). Benzene, cc-pVDZ, D2h: the RI- and
+Cholesky-CCSD iterations run about 9 times faster and need about a thirteenth of the
+memory.
+
+Methods without a symmetry kernel do not use the symmetry blocks: with `symmetry auto`
 they run on the symmetry-adapted orbitals without symmetry (the output says so), with
 exactly the same energy. A group name together with such a method is refused until it
 has a symmetry kernel. The [methods overview](methods/index.md) lists which methods

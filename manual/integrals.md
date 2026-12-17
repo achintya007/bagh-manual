@@ -35,7 +35,7 @@ Both kinds of factors are always built and stored according to the
 <!-- GENERATED:factor-storage -->
 | Factor | incore 5 | incore 4 | incore 3 | incore 2 |
 |---|---|---|---|---|
-| AO factors (RI integrals or Cholesky vectors) | memory | memory | memory | disk |
+| AO factors (RI integrals or Cholesky vectors) | disk | disk | disk | disk |
 | $L_{oo}$ | memory | memory | memory | memory |
 | $L_{ov}$ | memory | memory | memory | memory |
 | $L_{vv}$ | memory | memory | memory | disk |

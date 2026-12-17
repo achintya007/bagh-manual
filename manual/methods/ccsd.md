@@ -45,8 +45,9 @@ with the spin-orbital equations of Stanton, Gauss, Watts and Bartlett.
 | Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
 | Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
 | Incore levels | 2, 3, 4, 5 |
-| Properties | none yet |
-| Symmetry | symmetry-adapted orbitals; method runs without symmetry (C1) |
+| Properties | dipole, [polarisability](../properties.md#coupled-cluster-polarisabilities-lr-ccsd-lr-cc3) (ground) |
+| Analytic gradients | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| Symmetry | symmetry kernel |
 <!-- END GENERATED -->
 
 ## Keywords used
@@ -54,6 +55,20 @@ with the spin-orbital equations of Stanton, Gauss, Watts and Bartlett.
 `cc_convergence` (energy, default $10^{-10}$ $E_h$), `cc_convergence_r` (rms
 amplitude change, default $10^{-8}$), `cc_max_cycle`, `diis`, `diis_space`, and
 `fc`, `fc_no`, `hamiltonian` (e.g. SFX2C1e), [run settings](../run_settings.md).
+With `task gradient` or `dipole` (RHF, DHF, X2CAMF; exact, RI or Cholesky) the
+$\Lambda$ equations (spinor references: spin-orbital, complex) are
+solved after the amplitudes, with the same `cc_convergence_r`, `cc_max_cycle` and
+DIIS settings ([Gradients](../gradients.md), [Properties](../properties.md)). With
+`symmetry` $\Lambda$ and the one- and two-particle densities are computed in symmetry
+blocks like the amplitudes (RI / Cholesky: with the symmetry-blocked factors; benzene
+RI, D2h, cc-pVDZ: 1.2 s and 0.25 GB instead of 6.8 s and 1.2 GB; cc-pVTZ: 26 s and
+2.6 GB instead of 199 s and 13.9 GB); the two-particle
+density is then returned in full for the orbital response, which runs without
+symmetry.
+
+With `polar ground` (RHF and spinor references; exact, RI or Cholesky) the
+LR-CCSD dipole polarisability $\alpha(\omega)$ follows the energy. It uses the same
+$\Lambda$ amplitudes as the gradients ([Properties](../properties.md#coupled-cluster-polarisabilities-lr-ccsd-lr-cc3)).
 
 ## Example
 
@@ -89,9 +104,13 @@ amplitude change, number of DIIS vectors) and the converged energies.
     iteration stay in memory. About half the memory of `incore 3`, with more disk
     traffic.
   All levels give the same result. Put `scratch` on a fast local disk.
-  With RI or Cholesky, levels 5, 4 and 3 are the same (no $(ia|bc)$ or $(ab|cd)$ to
-  move); at `incore 2` the factor $L_{vv}$ is on disk, read in batches of the
-  auxiliary index, together with $(ia|jb)$ and the DIIS history.
+  With RI or Cholesky, levels 5, 4 and 3 are the same for RHF (no $(ia|bc)$ or
+  $(ab|cd)$ to move); at `incore 2` the factor $L_{vv}$ is on disk, read in batches of
+  the auxiliary index, together with $(ia|jb)$ and the DIIS history. Spinor
+  references keep $\langle ia\|bc\rangle$ (built from the factors): in memory at
+  `incore` 5 and 4; at `incore 3` its rows are rebuilt from $L_{ov}$ and $L_{vv}$
+  each time they are read ($o v^3 N_\mathrm{aux}$ per pass, a fraction
+  $N_\mathrm{aux}/(o v)$ of an iteration) instead of being kept on disk.
 - Core orbitals are frozen by default.
 
 ## Limitations
@@ -99,8 +118,9 @@ amplitude change, number of DIIS vectors) and the converged energies.
 - RI for DHF uses one auxiliary basis for the large and small components; its
   error is that of RI with the chosen `auxbasis` (Cholesky converges to the exact
   integrals as `cd_threshold` is lowered).
-- CCSD does not yet use point-group symmetry blocks (with `symmetry auto` it runs on
-  symmetry-adapted orbitals without symmetry, see [Symmetry](../symmetry.md)); spinor
-  CCSD runs in complex arithmetic and does not use Kramers symmetry.
+- With `symmetry auto` (or a group) CCSD stores and uses only the integral and
+  amplitude blocks symmetry allows (see [Symmetry](../symmetry.md)), with every
+  reference and integral kind. Spinor CCSD runs in complex arithmetic and does not use
+  Kramers symmetry.
 - At `incore 2` the work arrays of one iteration (about a dozen arrays of the
   size of the amplitudes) are still in memory.
