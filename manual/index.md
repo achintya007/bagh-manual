@@ -42,7 +42,7 @@ developer
 ## Licences
 
 - **The BAGH program** is distributed under a **restricted licence**, similar to
-  that of CFOUR: it is not open source, and it may be used only under a signed
+  that of CFOUR: it is not open source, and it may be used only under a
   licence agreement with the BAGH developers. Academic, non-commercial use;
   no redistribution of source or binaries; commercial use needs a separate
   licence; publications must cite BAGH. To request a licence, write to
