@@ -53,15 +53,18 @@ mirror operations is used.
 
 ## Correlated methods
 
-Methods with a symmetry kernel (so far MP2, CCSD, CCSD(T) and ADC(2), with every
-reference and with exact, RI and Cholesky integrals) store and use only the integral and amplitude
+Methods with a symmetry kernel (among them MP2, CCSD, CCSD(T), ADC(2) and EOM-CCSD, with
+every reference and with exact, RI and Cholesky integrals; the
+[methods overview](methods/index.md) has the full list) store and use only the integral and amplitude
 blocks symmetry allows; for water in C2v that is about a quarter of (ia|jb), for N2 in
 D2h about a seventh. The (T) correction computes, for each occupied triple, only the
 virtual triples symmetry allows. The energy is the same as without symmetry. CCSD and
 CCSD(T) gradients and dipoles also solve the $\Lambda$ equations and build the
 densities in symmetry blocks (with the (T) terms, computed per pair of occupied orbitals
 the same way); the orbital response and the derivative integrals do not use the blocks
-yet (the output says so).
+yet (the output says so). Excited-state methods (ADC(2), EOM-CCSD) solve for the states
+of each irreducible representation separately and report the lowest `nroots` over all
+of them, labelled with their symmetry.
 
 With RI or Cholesky integrals CCSD rotates the auxiliary index of the 3-centre
 factors so that each vector carries one symmetry label (the integrals are unchanged),

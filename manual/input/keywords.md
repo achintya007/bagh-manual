@@ -10,7 +10,7 @@ Every keyword can be given as a one-line `%keyword value` or inside any
 | Keyword | Type / values | Default | Meaning |
 |---|---|---|---|
 | `method` | str | `HF` | Method, given on the `!` line (e.g. `MP2`). |
-| `task` | `energy`, `gradient`, `geomopt` | `energy` | What to compute: `energy`; `gradient` (analytic nuclear gradient, also `! GRAD`); `geomopt` (geometry optimisation with analytic gradients, also `! GEOMOPT` or `! OPT`). See Gradients and geometry optimisation. |
+| `task` | `energy`, `gradient`, `geomopt`, `finite_field` | `energy` | What to compute: `energy`; `gradient` (analytic nuclear gradient, also `! GRAD`); `geomopt` (geometry optimisation with analytic gradients, also `! GEOMOPT` or `! OPT`); `finite_field` (dipole moment and / or polarisability as derivatives of the energy in electric fields with orbital relaxation, every method; also `! FF`, see ff_property). See Gradients and geometry optimisation, and Properties. |
 | `dipole` | `none`, `unrelaxed`, `relaxed`, `both` | `none` | Dipole moment (HF, MP2, CCSD, CCSD(T); qUCCSD and EE-qUCCSD unrelaxed only, with the dipoles of the excited states and oscillator strengths; EE-EOM-CCSD unrelaxed: transition moments and oscillator strengths): `unrelaxed` (expectation value of the method's density, no orbital response), `relaxed` (with the orbital response: the energy derivative, as finite field), `both`, or `none`. Works with every task. See Properties. |
 | `basis` | str | `sto-3g` | Orbital basis set, given on the `!` line. |
 | `df` | bool | `False` | Density fitting with an auxiliary basis (RI): DF-SCF (with `jkbasis`) and RI for the correlated method (with `auxbasis`). Also `! DF` or `! RI`. |
@@ -82,6 +82,8 @@ Every keyword can be given as a one-line `%keyword value` or inside any
 | `eom_convergence` | float | `1e-08` | EOM-CCSD: convergence of each root energy (Eh) between Davidson iterations. |
 | `eomconv_r` | float | `1e-05` | EOM-CCSD: convergence of the residual norm of each root in the (non-Hermitian) Davidson solver. |
 | `eom_max_cycle` | int | `100` | EOM-CCSD: maximum number of Davidson iterations. |
+| `max_space` | int | `60` | EOM-CCSD / EOM-CCSDT: size of the Davidson subspace at which it restarts from the lowest Ritz vectors (raised to 3 x the number of start vectors when smaller). A larger space takes fewer iterations and more memory (or disk at incore 4). |
+| `eom_hbar` | `ccsdt`, `ccsd` | `ccsdt` | IP / EA / DIP / DEA-EOM-CCSDT: the ground state of the similarity-transformed Hamiltonian. `ccsdt` (default): the CCSDT amplitudes. `ccsd`: CCSD amplitudes (T3 = 0) and their Hbar, with the target-state triples (3h2p, 3p2h, 4h2p, 4p2h) kept, as EA-EOM-CCSD(3p-2h) (Gour, Piecuch, JCP 125, 234107 (2006)) and DEA-EOM-CCSD(4p-2h) (Shen, Piecuch, JCP 141, 244104 (2014)). The ground state then costs as CCSD and stores no triples amplitudes. |
 | `eom_transition` | `approximate`, `exact`, `none` | `approximate` | EE-EOM-CCSD transition moments and oscillator strengths: `approximate` (default, no cost beyond the excitation energies: Lambda = T-dagger and the left eigenvectors from the pseudo-inverse of the right ones, EOM-CCSD-lin of Dutta, Neese, Izsak, JCP 146, 214111 (2017)), `exact` (the CCSD Lambda equations and the left eigenvectors; `dipole unrelaxed` also selects it) or `none`. |
 
 ## Response properties
@@ -89,11 +91,32 @@ Every keyword can be given as a one-line `%keyword value` or inside any
 | Keyword | Type / values | Default | Meaning |
 |---|---|---|---|
 | `polar` | `none`, `ground`, `excited`, `all` | `none` | Linear response: dipole polarisability alpha(w) of the `ground` state, of the `excited` states (polar_states), `all`, or `none`. Methods: EE-ADC(2) and EE-qUCCSD (ground and excited states), CCSD (LR-CCSD, ground state). Formerly adc_polar (still accepted). See Properties. |
+| `efield` | str | `0 0 0` | Static homogeneous electric field F (three numbers, a.u.; 1 a.u. = 5.142e11 V/m) added to the one-electron Hamiltonian of the SCF, so the orbitals relax in it: H + F . r for the electrons and - F . sum_A Z_A R_A for the nuclei, origin (0, 0, 0) (DHF: the small component carries (sigma.p) r (sigma.p) / 4c^2; X2CAMF and SFX2C1e: no picture change, as the analytic dipoles). Every method, task energy and finite_field (the field the derivatives are taken at), symmetry none. |
+| `ff_property` | `dipole`, `polar`, `both` | `dipole` | task finite_field: `dipole` (mu = -dE/dF), `polar` (static polarisability alpha = -d2E/dF2, the full tensor) or `both`. Ground state only (e_total of the method; excited-state methods: their ground state). |
+| `ff_step` | float | `0.002` | task finite_field: field step h (a.u.). The energies must be converged far below h^2 |alpha| (polar) or h |mu| (dipole): tighten scf_conv and the method's convergence keywords. |
+| `ff_points` | int | `5` | task finite_field: points of the central differences per direction, 3 (error O(h^2)) or 5 (O(h^4)); off-diagonal alpha from the directions e_c + e_d. |
 | `polar_freq` | str | `0` | Polarisability (polar): frequencies w (Eh), comma-separated, e.g. `0, 0.0656`. |
 | `polar_damping` | float | `0.0` | Polarisability (polar): damping gamma (Eh) of the complex frequency w + i gamma (complex polarisability, absorption from its imaginary part); 0: real alpha. |
 | `polar_convergence` | float | `1e-07` | Polarisability (polar): residual norm of the linear equations (relative to the right-hand side; ADC(2) and LR-CCSD: in the C++ solver); the error of alpha is about this times |alpha|. |
 | `polar_degenerate` | float | `1e-06` | Excited-state polarisability (polar): roots closer than this (Eh) form one degenerate manifold, averaged over and left out of the sum over states. A larger value, e.g. 1e-3, takes the spin-orbit components of a multiplet as one manifold (multiplet-averaged alpha). |
 | `polar_states` | str |  | Excited-state polarisability (polar): the roots, numbered from 1 as in the state table, e.g. `1`, `1-3` or `1,4`; empty: all nroots. |
+
+## Frozen natural orbitals (FNO / FNS)
+
+| Keyword | Type / values | Default | Meaning |
+|---|---|---|---|
+| `fno` | `none`, `ground`, `perturbed`, `state_specific` | `none` | Frozen natural orbitals (RHF) or spinors (DHF, X2CAMF): `ground` truncates the virtual space to the natural virtuals of the MP2 ground-state density before the method runs (also the method prefixes `FNO-` and `FNS-`, e.g. `! FNS-CCSD(T)`); `perturbed` (FNO++ / FNS++, prefixes `FNO++-`, `FNS++-`; CCSD and CC3 with `polar`) uses the density of the MP2 first-order response to the dipole at the `polar_freq` frequencies instead; `state_specific` (prefixes `SS-FNO-`, `SS-FNS-`; EE, EA and DEA methods) gives each state its own space from its ADC(2), CIS(D) or pp-TDA(D) density (fno_state_density, fno_states); `none` uses all virtuals. Energies and polarisabilities only (no gradients, dipoles or finite fields). See Frozen natural orbitals. |
+| `fno_add_ground` | `auto`, `true`, `false` | `auto` | Add the MP2 ground-state density to the density whose natural virtuals are kept: `auto` (state-specific: yes, as BAGH 0.x; FNO++ / FNS++: no), `true` or `false`. |
+| `fno_state_density` | `adc2`, `cis(d)`, `pp-tda(d)` | `adc2` | State-specific FNO / FNS: the density of each state, from the ADC(2) of the target's sector (`adc2`: EE-, EA- or DEA-ADC(2); the doubles built in batches, never stored), `cis(d)` (EE: CIS vector and CIS(D) doubles) or `pp-tda(d)` (DEA: pp-TDA vector and first-order 3p1h doubles). The same method gives the state correction. |
+| `fno_states` | str | `all` | State-specific FNO / FNS: the states (1-based, of the state-density method in all virtuals) that get their own truncated space: `all` (1 to nroots), `2`, `1,3`, `1-3`. |
+| `fno_ss_extra` | int | `2` | State-specific FNO / FNS: roots solved in each truncated space beyond nroots (RHF EE / EA targets in spin orbitals, EE- and EA-EOM-CCSDT: 4 times as many), so that the state of the space is among them; it is chosen by overlap. |
+| `fno_density` | `mp2` | `mp2` | FNO: the ground-state density whose natural virtuals are kept: `mp2`. |
+| `fno_correction` | `auto`, `mp2`, `none` | `auto` | FNO: correction for the dropped virtuals added to the correlation energy, E(MP2, all virtuals) - E(MP2, kept virtuals): `auto` (= `mp2`; state-specific: also w(all virtuals) - w(kept virtuals) of the state-density method, ADC(2) or CIS(D), added to each excitation energy), `mp2` (ground state only) or `none`. |
+| `fnothresh` | float | `1e-05` | FNO / FNS (every mode: ground, FNO++ / FNS++, state-specific): keep the natural virtuals with occupation above this; the default rule, used when nvir_act, povo and pct_occ are not set. |
+| `pct_occ` | float | `0.0` | FNO: keep the fewest natural virtuals whose occupations add up to at least this fraction (0-1) of the total virtual occupation (0: not used; before fnothresh). |
+| `povo` | float | `0.0` | FNO: keep this percentage of the virtual orbitals (0: not used; before pct_occ). |
+| `nvir_act` | int | `-1` | FNO: keep this number of natural virtuals (-1: not used; first rule checked). |
+| `fno_degen_tol` | float | `1e-08` | FNO: natural occupations equal within this relative tolerance form a degenerate set (Kramers pairs, degenerate irreps) that is never split: the cut moves to keep the whole set. |
 
 ## Geometry optimisation
 

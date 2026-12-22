@@ -27,7 +27,8 @@ auxiliary functions (`naux`).
 [Visualising orbitals](visualisation.md)) and, for geometry optimisations, the
 trajectory `<job>.opt.xyz`.
 
-`input.task` is `energy`, `gradient` or `geomopt`. With `task gradient` (and for the
+`input.task` is `energy`, `gradient`, `geomopt` or `finite_field`; `input.efield` the
+field of keyword `efield` (a.u.). With `task gradient` (and for the
 last cycle of `task geomopt`) each result has `gradient`: the nuclear gradient
 $dE/dR$ in hartree/bohr, one `[x, y, z]` row per atom in input order (in the
 input frame, also with `symmetry`). With `dipole` each result has `properties`:
@@ -45,6 +46,19 @@ averaged over a degenerate set. A geometry optimisation adds
 ```
 
 with `scf` and `results` those of the final geometry.
+
+`task finite_field` adds
+
+```text
+"finite_field": {"property": "both", "points": 5, "step": 0.002, "relaxed": true,
+                 "field0": [0, 0, 0],
+                 "energies": [{"displacement": "x+h", "field": [0.002, 0, 0],
+                               "energy": ...}, ...],
+                 "dipole": [x, y, z], "polarizability": [[...], [...], [...]]}
+```
+
+(dipole in $e a_0$, polarisability in a.u.), with `scf` and `results` those of the
+calculation at `field0`.
 
 Energies are in hartree. `schema_version` changes only when existing fields
 change meaning or are removed.

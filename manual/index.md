@@ -25,6 +25,7 @@ run_settings
 references
 integrals
 symmetry
+fno
 methods/index
 gradients
 properties

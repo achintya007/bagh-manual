@@ -83,6 +83,65 @@ $3\times10^{-8}\ e a_0$ (water/cc-pVDZ; HF, MP2, CCSD, CCSD(T)).
 Not yet: the picture-change correction of the dipole operator for `sfx2c1e` and
 X2CAMF (the untransformed operator is used), other properties.
 
+## Finite electric fields
+
+`efield Fx Fy Fz` (atomic units; $1$ a.u. $= 5.142\times10^{11}$ V/m) puts the molecule
+in a static homogeneous electric field. The field is added to the one-electron
+Hamiltonian of the SCF, so the orbitals relax in it, and every method then runs as
+usual on those orbitals: the energy in the field is
+
+$$E(\mathbf F) = \langle H_0 + \mathbf F\cdot\mathbf r\rangle
+  - \mathbf F\cdot\textstyle\sum_A Z_A \mathbf R_A ,$$
+
+with the origin at $(0, 0, 0)$ of the input coordinates. The operator is the one of
+the analytic dipoles: $\mathbf r$ for RHF and SFX2C1e, $\mathbf r$ over the
+two-component spinor basis for X2CAMF (no picture change), and for DHF $\mathbf r$ in
+the large and $(\boldsymbol\sigma\cdot\mathbf p)\,\mathbf r\,(\boldsymbol\sigma\cdot\mathbf p)/(4c^2)$
+in the small component. Every method, reference and integral type works in a field;
+fields need `symmetry none` (a field lowers the symmetry) and cannot be combined with
+nuclear gradients.
+
+`task finite_field` (also `FF` on the `!` line) computes the dipole moment
+$\mu_c = -\partial E/\partial F_c$ and / or the static polarisability
+$\alpha_{cd} = -\partial^2 E/\partial F_c\partial F_d$ from energies in fields
+around `efield` (default zero). Since the field is in the SCF these are the
+orbital-relaxed quantities: the relaxed dipole of the `dipole` keyword, and the
+orbital-relaxed polarisability (the linear-response polarisabilities above are
+unrelaxed). The derivative is that of the method's total energy, `e_total`; for
+excited-state methods this is their ground state.
+
+| Keyword | Default | Meaning |
+|---|---|---|
+| `ff_property` | `dipole` | `dipole`, `polar` (full tensor) or `both` |
+| `ff_step` | `0.002` | field step $h$ (a.u.) |
+| `ff_points` | `5` | central differences with 3 (error $O(h^2)$) or 5 (error $O(h^4)$) points per direction |
+
+The energies needed: the field at `efield` itself, $\pm h$ (and $\pm 2h$ with 5 points)
+along x, y and z, and for the polarisability the same along $\mathbf e_c+\mathbf e_d$
+for the off-diagonal elements: 13 calculations for the dipole, 25 for the
+polarisability with 5 points (7 and 13 with 3).
+
+```{literalinclude} examples/hno_finite_field.inp
+:language: text
+```
+
+Accuracy: a dipole from energies with error $\delta E$ has error about
+$\delta E/h$, a polarisability $\delta E/h^2$, so converge the SCF and the method far
+below $h^2 |\alpha|$: `scf_conv 1e-12` and the method's tightest convergence
+keywords, as in the example. The SCF orbital gradient is converged as for a gradient
+run. Spinor SCF energies (X2CAMF, DHF) are accurate to about $10^{-10}$ Eh at best, so
+do not use steps much below $10^{-3}$ a.u. With the defaults the finite-field dipoles
+agree with the analytic relaxed dipoles to about $10^{-8}\ e a_0$ (HF, MP2, CCSD,
+CCSD(T); RHF, X2CAMF, DHF), and the polarisabilities with derivatives of analytic
+dipoles to a few $10^{-6}$ a.u.
+
+The energies at each point, the dipole and the polarisability are printed at the end
+and written to the results file (`finite_field`, see [Results file](results_file.md)).
+
+Not yet: unrelaxed finite fields (the field in the correlated method only, at frozen
+orbitals: this needs non-canonical Fock matrices with an occupied-virtual block in the
+methods), fields with symmetry, derivatives of excited-state energies.
+
 ## qUCCSD and EE-qUCCSD properties
 
 With `QUCCSD` and `EE-QUCCSD`, `dipole unrelaxed` gives first-order properties as in

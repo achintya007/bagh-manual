@@ -21,3 +21,61 @@ The Linux system is older than BAGH supports (see [Installation](installation.md
 
 The calculation needs more memory than `max_memory`. Increase `max_memory`, or set
 a lower `incore_level` (see [Run settings](run_settings.md)).
+
+## "electric fields (efield, task finite_field) lower the symmetry; use `symmetry none`"
+
+A homogeneous field keeps only the symmetry elements that leave its direction
+unchanged, and fields are not combined with symmetry yet. Set `symmetry none` (see
+[Finite electric fields](properties.md)).
+
+## "nuclear gradients in an electric field (efield) are not available"
+
+`efield` works with `task energy` and `task finite_field` only.
+
+## "frozen natural orbitals (fno) are available for energies only ..." / "... energies and polarisabilities only ..."
+
+FNO / FNS cannot be combined with gradients, geometry optimisation, dipole moments or
+finite fields yet. Run the property without the `FNO-` / `FNS-`
+prefix and with `fno none` (see [Frozen natural orbitals](fno.md)).
+
+## "fno perturbed (FNO++ / FNS++) is for linear response ..."
+
+FNO++ / FNS++ natural virtuals come from the response to the dipole, so they need
+`polar ground` (and `polar_freq`) with CCSD or CC3. For an energy, use `FNO-` / `FNS-`.
+
+## "nvir_act = N, but there are only M virtual orbitals"
+
+`nvir_act` counts virtual orbitals (spinors for DHF and X2CAMF) after frozen core; give
+at most M, or use `povo` / `fnothresh`.
+
+## "the density for the natural orbitals couples virtuals of different symmetry ..."
+
+The MP2 density (or, for state-specific FNO, the averaged density of a degenerate set
+of states) should not mix irreps. This happens only when the SCF solution breaks the
+symmetry, or when two states that are degenerate by symmetry differ in energy by more
+than 1e-5 Eh because they are poorly converged (tighten `adc_convergence_r`). Use
+`symmetry none`.
+
+## "fno_state_density cis(d) is for excitations (EE) ..." / "... pp-tda(d) is for double electron attachment (DEA) ..."
+
+The state density must come from a method of the target's sector: `adc2` works for EE,
+EA and DEA, `cis(d)` only for EE and `pp-tda(d)` only for DEA (see
+[Frozen natural orbitals](fno.md#excited-states-state-specific-fno-fns)).
+
+## "fno_states: state K, but ... has only M states"
+
+`fno_states` numbers the states of the low-level method in all virtuals, from 1 to
+`nroots`. Raise `nroots` or choose lower states.
+
+## WARNING: "SS-FNO state K: best overlap of the target states with the ... state is ..."
+
+The overlap is below 0.5: no root of the target in the truncated space looks like the
+low-level state the space was built for. The state changes character between the two
+methods, or it lies above the roots solved. Raise `fno_ss_extra` (more roots per space) or keep more virtuals.
+
+## Finite-field dipoles or polarisabilities look noisy
+
+The derivatives divide energy errors by the step $h$ (dipole) or $h^2$
+(polarisability). Tighten `scf_conv` (e.g. `1e-12`) and the method's convergence
+keywords, and keep `ff_step` near its default 0.002 a.u.; for X2CAMF and DHF do not
+go below about $10^{-3}$ a.u. (see [Finite electric fields](properties.md)).

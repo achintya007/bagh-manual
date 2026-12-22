@@ -9,6 +9,8 @@ Strict second-order algebraic diagrammatic construction, ADC(2), for
   coupling included);
 - **IP-ADC(2)**: ionisation energies with pole strengths;
 - **EA-ADC(2)**: electron attachment energies with pole strengths;
+- **DEA-ADC(2)**: double electron attachment energies with pole strengths (states of
+  the N+2 electron system from an N electron reference, e.g. a closed-shell dication);
 
 and, with the keyword `cvs`, core excitations (CVS-EE-ADC(2)) and core ionisations
 (CVS-IP-ADC(2)) in the core–valence separation. All are computed in the *folded* form:
@@ -50,6 +52,28 @@ singlet. Triplet oscillator strengths are zero (the dipole operator is spin-free
 CVS restricts the equations to the core space; it is not a projector. The parts the
 CVS approximation drops are never computed. CVS-EE: singles with a core hole, doubles
 with exactly one core hole. CVS-IP: one core hole, doubles with at least one core hole.
+
+DEA-ADC(2) works in spin orbitals (an RHF reference through its α and β orbitals, so
+singlets and the three triplet components come out together). The principal space is the
+pairs $b<c$ of virtual spin orbitals (2p), the doubles are 3p1h. As for the other
+sectors, the matrix is strict second order:
+
+$$
+(\mathbf{M}_{SS}\,x)_{bc} = (\epsilon_b + \epsilon_c)\,x_{bc}
++ \tfrac12\sum_{de}\langle bc\|de\rangle x_{de}
+- \tfrac14\sum_d \left(Z_{bd}\,x_{dc} + Z_{cd}\,x_{bd}\right)
++ \tfrac18\sum_{kl}\Big[\langle kl\|bc\rangle^{*}\sum_{de} t_{kl}^{de} x_{de}
++ t_{kl}^{bc\,*}\sum_{de}\langle kl\|de\rangle x_{de}\Big],
+$$
+
+with $Z = Y + Y^\dagger$, $Y_{ab} = \sum_{klc}\langle kl\|ac\rangle^{*}t_{kl}^{bc}$ and the
+MP1 amplitudes $t$; the coupling is first order in $\langle bc\|dk\rangle$ and $D_{kbce} =
+\epsilon_b + \epsilon_c + \epsilon_e - \epsilon_k$. These equations were derived (and are
+tested) from the second-order unitary transform of the Hamiltonian, which reproduces the
+EE / EA-ADC(2) matrices term by term. RI / Cholesky never form an array with three or four
+virtual indices. For state-specific natural orbitals (`fno_state_density pp-tda(d)`) the
+same code gives pp-TDA(D): the 2p eigenvectors of the first-order block, with the
+first-order 3p1h doubles at the pp-TDA energy.
 
 - J. Schirmer, *Phys. Rev. A* **26**, 2395 (1982).
 - A. B. Trofimov and J. Schirmer, *J. Phys. B* **28**, 2299 (1995) (transition moments).
@@ -104,6 +128,20 @@ EA-ADC(2):
 | Symmetry | symmetry kernel |
 <!-- END GENERATED -->
 
+DEA-ADC(2):
+
+<!-- GENERATED:method:DEA-ADC(2) -->
+|  |  |
+|---|---|
+| References | RHF, DHF, X2CAMF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| Incore levels | 5, 4 |
+| Properties | none yet |
+| Analytic gradients | not yet |
+| Symmetry | symmetry-adapted orbitals; method runs without symmetry (C1) |
+<!-- END GENERATED -->
+
 ## Keywords used
 
 `nroots` (number of roots), `adc_convergence` (root energy, Eh), `adc_convergence_r`
@@ -118,6 +156,13 @@ excited-state polarisabilities, see [Properties](../properties.md#adc2-and-ee-qu
 ## Example
 
 ```{literalinclude} ../examples/water_adc2.inp
+:language: text
+```
+
+A double electron attachment to the water dication (the lowest root is neutral water's
+ground state, the next three a triplet):
+
+```{literalinclude} ../examples/water_dea_adc2.inp
 :language: text
 ```
 
@@ -136,6 +181,9 @@ strength (IP, EA), the oscillator strength (EE) and the dominant singles compone
   block ($o\,v^3$) goes to disk and is read in batches of occupied rows; RI / Cholesky
   never form it, so incore 3 needs no disk for them. Incore 4 is the same as 5 (ADC(2)
   has no $vvvv$ block). Results do not depend on the level.
+- DEA: $O(o\,v^4)$ per sigma vector with exact integrals ($\langle vv\|vv\rangle$ on disk at
+  incore 4), $O(o\,v^3 N_\mathrm{aux})$ with RI / Cholesky; the principal space holds
+  $v(v-1)/2$ spin-orbital pairs.
 - Use `DF` or `CD` for anything but small molecules.
 - With symmetry on (`symmetry auto` or `! SYM`) the symmetry kernels solve each
   irrep (spinors: each double-group key, $m_j$ or $\Omega$ and g/u) separately and
@@ -152,7 +200,8 @@ strength (IP, EA), the oscillator strength (EE) and the dominant singles compone
 - Incore 2 is not supported yet: the MP1 amplitudes and the $ovov$ block stay in memory,
   so the lowest level is 3. Gradients and polarisabilities keep everything in memory
   (incore 5).
-- No CVS for EA. Excited-state properties: oscillator strengths and dipole
+- No CVS for EA or DEA. DEA-ADC(2) has no symmetry kernel (with `symmetry auto` it runs
+  the dense kernel), no gradients and no properties beyond the pole strengths. Excited-state properties: oscillator strengths and dipole
   polarisabilities (`polar`, also on the symmetry kernels); no excited-state
   dipole moments yet.
 - Gradients (`task gradient` / `geomopt`, root `grad_root`), no CVS: EE for RHF

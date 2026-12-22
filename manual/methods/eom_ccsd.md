@@ -117,7 +117,7 @@ intermediates of $\bar H$; DIP and DEA are those of BAGH 0.x (DIP3/DEA3, without
 | Incore levels | 5 |
 | Properties | dipole (unrelaxed) |
 | Analytic gradients | not yet |
-| Symmetry | symmetry-adapted orbitals; method runs without symmetry (C1) |
+| Symmetry | symmetry kernel |
 <!-- END GENERATED -->
 
 The IP, EA, DIP and DEA variants support the same cases.
@@ -151,6 +151,18 @@ RHF EE-EOM-CCSD triplets:
 :language: text
 ```
 
+## Symmetry
+
+With `symmetry auto` (or a D2h subgroup) the states are found one irreducible
+representation at a time: $\bar H$ is totally symmetric, so the vectors of each
+symmetry form a smaller, independent problem (for spinors: the irreps of the double
+group). As without symmetry, `nroots` counts the lowest roots over all symmetries; the
+state table gives the symmetry of each state in the `sym` column (IP, EA: the symmetry
+of the orbital removed or added). This covers every sector (RHF EE singlets and
+triplets, IP, EA; spinor EE, IP, EA, DIP, DEA) and the transition moments, and it
+reaches low roots more reliably than one Davidson run over all symmetries, whose start
+vectors can miss them. Memory is lower (about half for water).
+
 ## Cost and practical advice
 
 The CCSD ground state and each Davidson step scale as $N^6$ (EE), $N^5$ (IP, EA, DIP)
@@ -161,8 +173,9 @@ singlets 0.33 / 1.1 s, triplets 0.43 / 2.5 s.
 
 Everything is held in memory (`incore 5`): the antisymmetrised integrals with up to
 three virtual indices (and $vvvv$ with exact integrals, or the factors $L^P_{vv}$), the
-$\bar H$ blocks, and the Davidson space, at most $\max(40, 4 n_\text{guess})$
-vectors of the sector and as many images. Exact transition moments add the CCSD Λ
+$\bar H$ blocks, and the Davidson space, at most `max_space` (default 60; at least
+$3 n_\text{guess}$) vectors of the sector and as many images. A smaller `max_space`
+saves memory at the cost of more iterations. Exact transition moments add the CCSD Λ
 step, a left Davidson run of the same size, and the right and left eigenvectors; the
 approximate ones only the right and left eigenvectors and a few contractions per root.
 The memory estimate covers all of it.
@@ -173,5 +186,5 @@ The memory estimate covers all of it.
   reference.
 - Transition moments for EE only: no Dyson orbitals (IP, EA), no velocity gauge, no
   excited-state dipoles or other excited-state properties, no relaxed moments.
-- No point-group symmetry kernel and no incore level other than 5.
+- No incore level other than 5.
 - Roots with no component in the principal space are not found (see above).
