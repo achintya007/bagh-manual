@@ -6,6 +6,42 @@ Closed-shell restricted Hartree–Fock. Used by every method in the
 [methods overview](methods/index.md) whose "References" column lists RHF.
 The SCF is converged to `scf_conv` (default $10^{-10}$ $E_h$) within `scf_maxiter`
 iterations; with `DF` it is density fitted with the `jkbasis` auxiliary basis.
+An SCF that stalls just above a tight threshold is restarted once with a new DIIS space.
+
+## UHF and ROHF (open shells)
+
+Unrestricted and restricted open-shell Hartree–Fock for molecules with unpaired
+electrons, non-relativistic (default) or with `%hamiltonian sfx2c1e`. Request them with
+`! UHF` or `! ROHF` and give the multiplicity on the `*xyz` line:
+
+```{literalinclude} examples/nh2_uhf_ccsd_t.inp
+```
+
+The converged determinant is converted to **GHF**: the α and β orbitals become spin
+orbitals with one electron each, written as two-component spinors. The conversion is
+exact, and the correlated methods then run their spinor equations.
+
+- **UHF** works with everything that is available for X2CAMF: all methods, exact, RI and
+  Cholesky integrals, analytic gradients, geometry optimisation, dipoles,
+  polarisabilities, frozen natural spinors and symmetry.
+- **ROHF** orbitals do not make the occupied–virtual Fock block $f_{ia}$ zero, so the
+  equations need extra terms. These are included in MP2 (with the singles term
+  $\sum_{ia}|f_{ia}|^2/(\varepsilon_i-\varepsilon_a)$), CCSD, CCSD(T), CCSDT and all
+  EOM-CCSD and EOM-CCSDT sectors. The orbitals are made semicanonical. ADC(2), CC3,
+  qUCCSD, gradients, dipoles, polarisabilities, frozen natural orbitals and symmetry
+  in correlated calculations are not available with ROHF; use UHF.
+- `fc true` freezes two spin orbitals per core orbital; `fc_no` counts spin orbitals.
+- $\langle S^2\rangle$ of the determinant is printed. A UHF value well above $S(S+1)$
+  means spin contamination, which carries over to the correlated energies.
+- **All spin components appear in excited states.** The spin-orbital equations have no
+  spin restriction, so EE roots include $\Delta M_S=\pm1$ states. For a radical the
+  lowest EE root is therefore close to zero (exactly zero for the exact wavefunction):
+  it is the other $M_S$ component of the ground state, not an excitation.
+- Open-shell spectra are dense. The solver follows extra roots so that states are not
+  skipped, but no iterative solver can guarantee it: for a new system, check the lowest
+  states with a larger `nroots`.
+- The complex spinor code is several times slower than a real spin-adapted one. For
+  closed shells use RHF, which gives the same energies.
 
 ## DHF (four-component)
 
@@ -22,6 +58,11 @@ spelling) or `%reference dhf`.
   value gives the non-relativistic limit, which is useful for checking results.
 - RI (`DF`) and Cholesky (`CD`) are available; see
   [Integral approximations](integrals.md).
+- `gaunt true` adds the Gaunt interaction and `breit true` the full Breit
+  interaction (Gaunt + gauge term) to the SCF, variationally and with exact
+  integrals (also with `DF`). Correlated methods see them through the spinors and
+  orbital energies; their fluctuation potential keeps the Coulomb integrals.
+  Analytic gradients and relaxed dipoles are not available with them for DHF.
 
 Reference: K. G. Dyall and K. Fægri, *Introduction to Relativistic Quantum
 Chemistry* (Oxford, 2007), ch. 14.
@@ -49,6 +90,12 @@ exact two-component theory with spin–orbit coupling from atomic mean fields
   %x2c_type x2cmp
   %gaunt true
   ```
+- The atomic mean field, a two-electron contribution, enters the SCF **total energy**
+  as a one-electron term, without the factor ½ of the two-electron energy. With
+  `gaunt` or `breit` the total energy therefore shifts by about twice the value of
+  DHF. Spinor energies and energy differences are not affected (they agree with
+  DHF): the excess is a constant of each atom. Do not halve the Gaunt/Breit part of an
+  energy difference; use DHF when absolute Gaunt/Breit energies matter.
 - Exact, RI (`DF`) and Cholesky (`CD`) integrals are available. RI and Cholesky
   use the same real 3-centre factors as RHF, applied to the α and β parts of each
   spinor.
@@ -86,8 +133,8 @@ not offered.)
 
 | `hamiltonian` | Meaning | How to request |
 |---|---|---|
-| `nonrel` | non-relativistic (default for RHF) | — |
-| `sfx2c1e` | spin-free exact two-component Hamiltonian in its one-electron variant (SFX2C1e): scalar-relativistic effects (RHF) | `%hamiltonian sfx2c1e`, `! SFX2C1E`, or `x2c true` (BAGH 0.x keyword) |
+| `nonrel` | non-relativistic (default for RHF, UHF and ROHF) | — |
+| `sfx2c1e` | spin-free exact two-component Hamiltonian in its one-electron variant (SFX2C1e): scalar-relativistic effects (RHF, UHF, ROHF) | `%hamiltonian sfx2c1e`, `! SFX2C1E`, or `x2c true` (BAGH 0.x keyword) |
 | `dirac-coulomb` | four-component Dirac–Coulomb (DHF; the only choice for DHF, used automatically) | `! DHF` |
 | X2C levels | two-component X2C Hamiltonians for the X2CAMF reference (table above) | `! X2CAMF` and `%x2c_type ...` |
 
@@ -101,6 +148,81 @@ basis sets for quantitative work.
 References: K. G. Dyall, *J. Chem. Phys.* **106**, 9618 (1997);
 W. Kutzelnigg and W. Liu, *J. Chem. Phys.* **123**, 241102 (2005);
 L. Cheng and J. Gauss, *J. Chem. Phys.* **135**, 084114 (2011).
+
+## Nuclear charge distribution (`nucmod`)
+
+By default the nuclei are point charges. `%nucmod gaussian` (or `G`) replaces them in the
+SCF by Gaussian charge distributions with the radii of L. Visscher and K. G. Dyall,
+*At. Data Nucl. Data Tables* **67**, 207 (1997), the model DIRAC uses:
+
+```text
+! X2CAMF CCSD(T) dyall-v2z
+%nucmod gaussian
+```
+
+- It works with every reference, Hamiltonian and method, including analytic gradients
+  and geometry optimisation. For X2CAMF the atomic mean-field calculations use the same
+  nuclei.
+- Use it for heavy elements (from about Xe on) with a relativistic Hamiltonian, and
+  together with `qed`. For light elements it makes no practical difference.
+- Total energies with point and Gaussian nuclei must not be mixed: the difference is
+  0.009 Eh already for HBr. Use one model for all calculations of a comparison.
+- The basis set must have the exponents to describe the change near the nucleus; sets
+  made for relativistic calculations (e.g. dyall) are optimised for Gaussian nuclei.
+- The repulsion between the nuclei remains that of point charges.
+
+## Effective QED potentials (`qed`)
+
+The leading quantum-electrodynamic (radiative) effects, vacuum polarisation and
+electron self-energy, can be added to the one-electron Hamiltonian as effective
+potentials, with the formulas of the DIRAC program (Sunaga, Salman and Saue).
+They work with every method that uses a DHF, X2CAMF or SFX2C1e reference:
+
+```text
+! X2CAMF CCSD(T) dyall-v2z QED
+```
+
+| `qed` | Vacuum polarisation | Self-energy |
+|---|---|---|
+| `uehling` | Uehling | — |
+| `fg` | — | Flambaum–Ginges (high-frequency, low-frequency and magnetic terms) |
+| `pz` | — | Pyykkö–Zhao (Gaussian fitted for $Z$ = 29–83) |
+| `uehling+fg` (`! QED`) | Uehling | Flambaum–Ginges |
+| `uehling+pz` | Uehling | Pyykkö–Zhao |
+
+- The potentials are **variational**: the orbitals relax in their presence and the
+  correlated method uses the resulting orbitals and energies. The output lists the
+  expectation value of each term, which is already included in the energy.
+- DHF uses the four-component operators. X2CAMF and SFX2C1e add them to the
+  four-component one-electron Hamiltonian before the X2C decoupling, so the picture
+  change is included; SFX2C1e and the spin-free X2C levels keep the spin-free part.
+- Nuclei lighter than `qed_min_charge` (default 19, as DIRAC) carry no potential.
+- The Uehling and Flambaum–Ginges potentials are always those of a Gaussian nuclear
+  charge distribution. **Recommendation:** use `nucmod gaussian` with `qed`, so that
+  the SCF describes the same nucleus (as DIRAC does). With point nuclei the QED shifts
+  of s orbitals change by less than 0.2 % up to Xe and about 1 % around Hg, but the
+  nuclear-size effect itself is missing: 6 % of the QED shift of the valence s orbital
+  in Xe, 27 % in Hg and 44 % in Rn.
+- Use basis sets that are flexible near the nucleus (uncontracted or relativistically
+  contracted). The potentials are designed for valence properties; for core
+  properties (e.g. core ionisation) they are estimates only.
+- Analytic gradients are not available with `qed`.
+- **With or without Gaunt/Breit.** For the best total result use QED together with the
+  Breit interaction (`breit true`, or `gaunt true` to compare with DIRAC's
+  Dirac–Coulomb–Gaunt), with a DHF or X2CAMF reference: Breit is of similar size or
+  larger, so QED alone leaves out a comparable correction. The two are independent
+  terms of the Hamiltonian and nothing is counted twice. For the QED *contribution*
+  to a property, take the difference of two runs that differ only in `qed`.
+
+  ```text
+  ! DHF CCSD dyall-v2z QED
+  %breit true
+  ```
+
+References: E. A. Uehling, *Phys. Rev.* **48**, 55 (1935);
+P. Pyykkö and L.-B. Zhao, *J. Phys. B* **36**, 1469 (2003);
+V. V. Flambaum and J. S. M. Ginges, *Phys. Rev. A* **72**, 052115 (2005);
+A. Sunaga, M. Salman and T. Saue, *J. Chem. Phys.* **157**, 164101 (2022).
 
 Spin–orbit Hamiltonians (X2CAMF) and spinor references will be added as those
 methods are ported.

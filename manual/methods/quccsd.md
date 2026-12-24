@@ -73,9 +73,9 @@ Cite:
 <!-- GENERATED:method:QUCCSD -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Incore levels | 5, 3 |
 | Properties | dipole (unrelaxed) |
 | Analytic gradients | not yet |
@@ -85,9 +85,9 @@ Cite:
 <!-- GENERATED:method:EE-QUCCSD -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Incore levels | 5, 3 |
 | Properties | dipole (unrelaxed), [polarisability](../properties.md#adc2-and-ee-quccsd-polarisabilities) (ground, excited) |
 | Analytic gradients | not yet |
@@ -103,7 +103,8 @@ Properties: `dipole unrelaxed`, and with EE-qUCCSD `polar`, `polar_freq`,
 `polar_damping`, `polar_states`, `polar_convergence` (with excited-state
 polarisabilities the roots are converged to at least $10^{-10}$ Eh, residual $10^{-7}$).
 Excited states read `nroots` and the Davidson settings
-[`ucc_convergence`, `ucc_convergence_r`, `ucc_max_cycle`](../input/keywords.md); the
+[`ucc_convergence`, `ucc_convergence_r`, `ucc_max_cycle`](../input/keywords.md) (start
+vectors and extra roots as in [EOM-CCSD](eom_ccsd.md)); the
 ground state reads `cc_convergence`, `cc_convergence_r` and `cc_max_cycle`. Frozen
 core: `fc`.
 

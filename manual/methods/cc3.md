@@ -61,13 +61,13 @@ energy, also with complex orbital phases.
 <!-- GENERATED:method:CC3 -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Incore levels | 5, 4, 3, 2 |
 | Properties | [polarisability](../properties.md#lr-cc3) (ground) |
 | Analytic gradients | not yet |
-| Symmetry | symmetry kernel<br>RHF: exact, ri, cd<br>DHF: none<br>X2CAMF: none<br>(others: symmetry-adapted orbitals, C1) |
+| Symmetry | symmetry kernel<br>RHF: exact, ri, cd<br>DHF: none<br>X2CAMF: none<br>UHF: none<br>(others: symmetry-adapted orbitals, C1) |
 <!-- END GENERATED -->
 
 ## Keywords used

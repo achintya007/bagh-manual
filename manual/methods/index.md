@@ -23,15 +23,15 @@ integral approximations and incore levels.
 
 | Method | Description | Properties | Analytic gradients |
 |---|---|---|---|
-| HF | SCF only (no correlated method). | dipole | RHF, DHF, X2CAMF: exact, ri |
-| [MP2](mp2.md) | Second-order Moller-Plesset perturbation theory. | dipole | RHF, DHF, X2CAMF: exact, ri, cd |
-| [CCSD](ccsd.md) | Coupled cluster with single and double excitations. | dipole, [polarisability](../properties.md#coupled-cluster-polarisabilities-lr-ccsd-lr-cc3) (ground) | RHF, DHF, X2CAMF: exact, ri, cd |
-| [CCSD(T)](ccsd_t.md) | CCSD with the perturbative triples correction (T). | dipole | RHF, DHF, X2CAMF: exact, ri, cd |
+| HF | SCF only (no correlated method). | dipole | RHF, DHF, X2CAMF, UHF: exact, ri |
+| [MP2](mp2.md) | Second-order Moller-Plesset perturbation theory. | dipole | RHF, DHF, X2CAMF, UHF: exact, ri, cd |
+| [CCSD](ccsd.md) | Coupled cluster with single and double excitations. | dipole, [polarisability](../properties.md#coupled-cluster-polarisabilities-lr-ccsd-lr-cc3) (ground) | RHF, DHF, X2CAMF, UHF: exact, ri, cd |
+| [CCSD(T)](ccsd_t.md) | CCSD with the perturbative triples correction (T). | dipole | RHF, DHF, X2CAMF, UHF: exact, ri, cd |
 | [CC3](cc3.md) | Coupled cluster with iterative approximate triples (CC3), triples built on the fly. | [polarisability](../properties.md#lr-cc3) (ground) | - |
 | [CCSDT](ccsdt.md) | Coupled cluster with full triples (CCSDT), spin orbitals, unique triples amplitudes stored. | - | - |
-| [EE-ADC(2)](adc2.md) | Folded ADC(2) excitation energies (RHF: singlets or triplets), with oscillator strengths; CVS for core excitations. | [polarisability](../properties.md#adc2-and-ee-quccsd-polarisabilities) (ground, excited) | RHF, DHF, X2CAMF: exact, ri, cd<br>(excited state `grad_root`) |
-| [IP-ADC(2)](adc2.md) | Folded ADC(2) ionisation energies with pole strengths; CVS for core ionisation. | - | RHF, DHF, X2CAMF: exact, ri, cd<br>(ionised state `grad_root`) |
-| [EA-ADC(2)](adc2.md) | Folded ADC(2) electron attachment energies with pole strengths. | - | RHF, DHF, X2CAMF: exact, ri, cd<br>(attached state `grad_root`) |
+| [EE-ADC(2)](adc2.md) | Folded ADC(2) excitation energies (RHF: singlets or triplets), with oscillator strengths; CVS for core excitations. | [polarisability](../properties.md#adc2-and-ee-quccsd-polarisabilities) (ground, excited) | RHF, DHF, X2CAMF, UHF: exact, ri, cd<br>(excited state `grad_root`) |
+| [IP-ADC(2)](adc2.md) | Folded ADC(2) ionisation energies with pole strengths; CVS for core ionisation. | - | RHF, DHF, X2CAMF, UHF: exact, ri, cd<br>(ionised state `grad_root`) |
+| [EA-ADC(2)](adc2.md) | Folded ADC(2) electron attachment energies with pole strengths. | - | RHF, DHF, X2CAMF, UHF: exact, ri, cd<br>(attached state `grad_root`) |
 | [DEA-ADC(2)](adc2.md) | Folded ADC(2) double electron attachment energies (2p, 3p1h; strict second order, spin orbitals; RHF through its spin orbitals). | - | - |
 | [QUCCSD](quccsd.md) | Quadratic unitary coupled cluster with singles and doubles. | dipole (unrelaxed) | - |
 | [EE-QUCCSD](quccsd.md) | Excitation energies from the qUCCSD-based polarization propagator (RHF: singlets or triplets); properties and linear response through the ADC(2) ISR. | dipole (unrelaxed), [polarisability](../properties.md#adc2-and-ee-quccsd-polarisabilities) (ground, excited) | - |
@@ -51,28 +51,28 @@ integral approximations and incore levels.
 
 | Method | References | Integrals | Incore levels |
 |---|---|---|---|
-| HF | RHF, DHF, X2CAMF | exact, ri | - |
-| [MP2](mp2.md) | RHF, DHF, X2CAMF | exact, ri, cd | 2, 3, 4, 5 |
-| [CCSD](ccsd.md) | RHF, DHF, X2CAMF | exact, ri, cd | 2, 3, 4, 5 |
-| [CCSD(T)](ccsd_t.md) | RHF, DHF, X2CAMF | exact, ri, cd | 2, 3, 4, 5 |
-| [CC3](cc3.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5, 4, 3, 2 |
-| [CCSDT](ccsdt.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5, 4 |
-| [EE-ADC(2)](adc2.md) | RHF, DHF, X2CAMF | exact, ri, cd | 3, 4, 5 |
-| [IP-ADC(2)](adc2.md) | RHF, DHF, X2CAMF | exact, ri, cd | 3, 4, 5 |
-| [EA-ADC(2)](adc2.md) | RHF, DHF, X2CAMF | exact, ri, cd | 3, 4, 5 |
-| [DEA-ADC(2)](adc2.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5, 4 |
-| [QUCCSD](quccsd.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5, 3 |
-| [EE-QUCCSD](quccsd.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5, 3 |
-| [EE-EOM-CCSD](eom_ccsd.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5 |
-| [IP-EOM-CCSD](eom_ccsd.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5 |
-| [EA-EOM-CCSD](eom_ccsd.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5 |
-| [DIP-EOM-CCSD](eom_ccsd.md) | DHF, X2CAMF | exact, ri, cd | 5 |
-| [DEA-EOM-CCSD](eom_ccsd.md) | DHF, X2CAMF | exact, ri, cd | 5 |
-| [EE-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5, 4 |
-| [IP-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5, 4 |
-| [EA-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5, 4 |
-| [DIP-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5, 4 |
-| [DEA-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5, 4 |
+| HF | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri | - |
+| [MP2](mp2.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 2, 3, 4, 5 |
+| [CCSD](ccsd.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 2, 3, 4, 5 |
+| [CCSD(T)](ccsd_t.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 2, 3, 4, 5 |
+| [CC3](cc3.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 5, 4, 3, 2 |
+| [CCSDT](ccsdt.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4 |
+| [EE-ADC(2)](adc2.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 3, 4, 5 |
+| [IP-ADC(2)](adc2.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 3, 4, 5 |
+| [EA-ADC(2)](adc2.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 3, 4, 5 |
+| [DEA-ADC(2)](adc2.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 5, 4 |
+| [QUCCSD](quccsd.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 5, 3 |
+| [EE-QUCCSD](quccsd.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 5, 3 |
+| [EE-EOM-CCSD](eom_ccsd.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5 |
+| [IP-EOM-CCSD](eom_ccsd.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5 |
+| [EA-EOM-CCSD](eom_ccsd.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5 |
+| [DIP-EOM-CCSD](eom_ccsd.md) | DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5 |
+| [DEA-EOM-CCSD](eom_ccsd.md) | DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5 |
+| [EE-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4 |
+| [IP-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4 |
+| [EA-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4 |
+| [DIP-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4 |
+| [DEA-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4 |
 
 
 **Hamiltonians of each reference** (every method of a reference takes all of them)
@@ -80,6 +80,8 @@ integral approximations and incore levels.
 | Reference | Hamiltonians (first: default) |
 |---|---|
 | RHF | `nonrel`, `sfx2c1e` |
+| UHF | `nonrel`, `sfx2c1e` |
+| ROHF | `nonrel`, `sfx2c1e` |
 | DHF | `dirac-coulomb` |
 | X2CAMF | `x2camf`, `x2camf_sd`, `x2camf_axr`, `x2camf_au`, `x2cmp`, `sfmp`, `x2cmp_x1e`, `dirac_amf`, `cq_amf`, `1e_amf`, `atm_fock`, `atm_x2e`, `1e`, `sf1e` |
 <!-- END GENERATED -->

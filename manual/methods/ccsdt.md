@@ -42,7 +42,7 @@ R_3)$ reuses the intermediates of the ground state: the $R_1$ part is the change
 $\hat H$ under $T_1 \to T_1 + R_1$, and the $R_2$, $R_3$ parts are the same
 contractions with $R$ in place of $T$. One product costs about 1.7 CCSDT residuals.
 The eigenvalues come from the non-Hermitian Davidson solver of EOM-CCSD, started on the
-lowest singles.
+lowest singles, with the same extra roots against skipped states (not for RHF).
 
 IP, EA, DIP and DEA-EOM-CCSDT use the same similarity-transformed Hamiltonian
 $\bar H = e^{-T} H e^{T}$: its one- and two-body blocks are the intermediates of the
@@ -81,9 +81,9 @@ RHF and spinor results are the same.
 <!-- GENERATED:method:CCSDT -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF, ROHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e<br>ROHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd<br>ROHF: exact, ri, cd |
 | Incore levels | 5, 4 |
 | Properties | none yet |
 | Analytic gradients | not yet |
@@ -95,9 +95,9 @@ EE-EOM-CCSDT:
 <!-- GENERATED:method:EE-EOM-CCSDT -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF, ROHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e<br>ROHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd<br>ROHF: exact, ri, cd |
 | Incore levels | 5, 4 |
 | Properties | none yet |
 | Analytic gradients | not yet |
@@ -109,9 +109,9 @@ IP-EOM-CCSDT:
 <!-- GENERATED:method:IP-EOM-CCSDT -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF, ROHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e<br>ROHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd<br>ROHF: exact, ri, cd |
 | Incore levels | 5, 4 |
 | Properties | none yet |
 | Analytic gradients | not yet |
@@ -123,9 +123,9 @@ EA-EOM-CCSDT:
 <!-- GENERATED:method:EA-EOM-CCSDT -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF, ROHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e<br>ROHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd<br>ROHF: exact, ri, cd |
 | Incore levels | 5, 4 |
 | Properties | none yet |
 | Analytic gradients | not yet |
@@ -137,9 +137,9 @@ DIP-EOM-CCSDT:
 <!-- GENERATED:method:DIP-EOM-CCSDT -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF, ROHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e<br>ROHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd<br>ROHF: exact, ri, cd |
 | Incore levels | 5, 4 |
 | Properties | none yet |
 | Analytic gradients | not yet |
@@ -151,9 +151,9 @@ DEA-EOM-CCSDT:
 <!-- GENERATED:method:DEA-EOM-CCSDT -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF, ROHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e<br>ROHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd<br>ROHF: exact, ri, cd |
 | Incore levels | 5, 4 |
 | Properties | none yet |
 | Analytic gradients | not yet |
@@ -200,7 +200,8 @@ The same molecule with DIP-EOM-CCSDT (method `IP-EOM-CCSDT`, `EA-EOM-CCSDT` or
   - level 4: the copies of the triples are on disk (the DIIS history and the Davidson
     space; the current amplitudes, the residual and a few trial vectors stay in memory),
     and so are $\langle ab||cd\rangle$ and its dressed copy, read in batches of rows. For
-    the EOM methods this roughly halves the memory;
+    the EOM methods the start vectors and (not for RHF) the extra roots of the solver stay in
+    memory, so the saving is largest with many Davidson vectors (large `max_space`);
   - the doubles always stay in memory: if level 4 does not fit, the run stops before it
     starts and says how much memory it needs.
 

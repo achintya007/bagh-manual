@@ -22,6 +22,16 @@ The Linux system is older than BAGH supports (see [Installation](installation.md
 The calculation needs more memory than `max_memory`. Increase `max_memory`, or set
 a lower `incore_level` (see [Run settings](run_settings.md)).
 
+## "multiplicity ... needs an open-shell reference"
+
+RHF is for closed shells. Add `! UHF` or `! ROHF` for a molecule with unpaired electrons
+(see [UHF and ROHF](references.md)).
+
+## "... with a ROHF reference: not available for correlated methods ..."
+
+Symmetry, frozen natural orbitals and polarisabilities assume Hartree–Fock spin orbitals
+($f_{ia}=0$), which ROHF orbitals are not. Use `! UHF`.
+
 ## "electric fields (efield, task finite_field) lower the symmetry; use `symmetry none`"
 
 A homogeneous field keeps only the symmetry elements that leave its direction

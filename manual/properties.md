@@ -16,13 +16,13 @@ integrals are computed).
 <!-- GENERATED:properties -->
 | Method | Reference | Integrals | dipole |
 |---|---|---|---|
-| HF | RHF, DHF, X2CAMF | exact, ri | SCF |
-| MP2 | RHF, DHF, X2CAMF | exact, ri, cd | unrelaxed, relaxed |
-| CCSD | RHF, DHF, X2CAMF | exact, ri, cd | unrelaxed, relaxed |
-| CCSD(T) | RHF, DHF, X2CAMF | exact, ri, cd | unrelaxed, relaxed |
-| QUCCSD | RHF, DHF, X2CAMF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd | unrelaxed |
-| EE-QUCCSD | RHF, DHF, X2CAMF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd | unrelaxed |
-| EE-EOM-CCSD | RHF, DHF, X2CAMF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd | unrelaxed |
+| HF | RHF, DHF, X2CAMF, UHF | exact, ri | SCF |
+| MP2 | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
+| CCSD | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
+| CCSD(T) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
+| QUCCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | unrelaxed |
+| EE-QUCCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | unrelaxed |
+| EE-EOM-CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | unrelaxed |
 <!-- END GENERATED -->
 
 For HF the two are the same (the SCF dipole is printed once). The unrelaxed

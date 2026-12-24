@@ -47,9 +47,18 @@ The eigenvalue problem is non-Hermitian. A Davidson solver for right eigenvector
 (lowest real parts) starts from unit vectors on the lowest diagonal elements of the
 principal space, so it finds the lowest roots *reachable from the principal space*:
 states with no principal component at all (e.g. pure 2p1h states of EA, which pyscf's
-EOM-GCCSD lists) are not found. Each state prints the weight of the principal space
-in the normalised eigenvector and its largest components. A root with an imaginary
-part above $10^{-6}$ Eh is flagged.
+EOM-GCCSD lists) are not found. For spin-orbital references (X2CAMF, DHF, UHF, ROHF),
+whose spectra are dense because every multiplet has several components, the solver
+guards against skipping a state: it starts from at least 24 vectors (3 per root, never
+cutting a small degenerate set; all of them when the principal space is smaller) and
+also follows 8 roots above the `nroots` requested, to a loose tolerance unless they lie
+close to the requested ones: a state whose energy is too high in the first iterations
+can then still come down among the lowest. This makes a skipped root unlikely, not
+impossible, and costs about 1.5 times the matrix products. The closed-shell RHF codes do
+not do this: they start from a few more vectors than roots. If in doubt, compare with a
+run with larger `nroots`, or use `symmetry auto`, which solves each symmetry separately.
+Each state prints the weight of the principal space in the normalised eigenvector and
+its largest components. A root with an imaginary part above $10^{-6}$ Eh is flagged.
 
 ### Transition moments and oscillator strengths
 
@@ -111,9 +120,9 @@ intermediates of $\bar H$; DIP and DEA are those of BAGH 0.x (DIP3/DEA3, without
 <!-- GENERATED:method:EE-EOM-CCSD -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF, ROHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e<br>ROHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd<br>ROHF: exact, ri, cd |
 | Incore levels | 5 |
 | Properties | dipole (unrelaxed) |
 | Analytic gradients | not yet |
@@ -160,8 +169,7 @@ group). As without symmetry, `nroots` counts the lowest roots over all symmetrie
 state table gives the symmetry of each state in the `sym` column (IP, EA: the symmetry
 of the orbital removed or added). This covers every sector (RHF EE singlets and
 triplets, IP, EA; spinor EE, IP, EA, DIP, DEA) and the transition moments, and it
-reaches low roots more reliably than one Davidson run over all symmetries, whose start
-vectors can miss them. Memory is lower (about half for water).
+reaches low roots more reliably than one Davidson run over all symmetries. Memory is lower (about half for water).
 
 ## Cost and practical advice
 
@@ -173,8 +181,8 @@ singlets 0.33 / 1.1 s, triplets 0.43 / 2.5 s.
 
 Everything is held in memory (`incore 5`): the antisymmetrised integrals with up to
 three virtual indices (and $vvvv$ with exact integrals, or the factors $L^P_{vv}$), the
-$\bar H$ blocks, and the Davidson space, at most `max_space` (default 60; at least
-$3 n_\text{guess}$) vectors of the sector and as many images. A smaller `max_space`
+$\bar H$ blocks, and the Davidson space, at most `max_space` (default 60; more
+when the start vectors and the followed roots need it) vectors of the sector and as many images. A smaller `max_space`
 saves memory at the cost of more iterations. Exact transition moments add the CCSD Λ
 step, a left Davidson run of the same size, and the right and left eigenvectors; the
 approximate ones only the right and left eigenvectors and a few contractions per root.

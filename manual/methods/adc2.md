@@ -32,7 +32,8 @@ The roots are those of the unfolded ADC(2) matrix that are dominated by the sing
 (satellites, dominated by the doubles, are not targeted). Each root is a fixed point
 $\omega = \lambda_k(\omega)$, solved with Newton steps (bracketed, with regula falsi as
 a safeguard) on top of a Davidson diagonalisation at fixed $\omega$; the guesses are
-the lowest eigenpairs of $\mathbf{M}_{SS}$. The singles weight (EE) or pole strength
+the lowest eigenpairs of $\mathbf{M}_{SS}$, a few more than requested (8 for spin-orbital
+references), because the coupling to the doubles can change the order of the states. The singles weight (EE) or pole strength
 (IP, EA) is $1/(1 - \mathbf{x}^\dagger\mathbf{M}_\mathrm{eff}'(\omega)\mathbf{x})$.
 
 Oscillator strengths $f = \tfrac{2}{3}\,\omega\,|\langle 0|\hat\mu|k\rangle|^2$ (length
@@ -91,12 +92,12 @@ EE-ADC(2):
 <!-- GENERATED:method:EE-ADC(2) -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Incore levels | 3, 4, 5 |
 | Properties | [polarisability](../properties.md#adc2-and-ee-quccsd-polarisabilities) (ground, excited) |
-| Analytic gradients | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| Analytic gradients | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Symmetry | symmetry kernel |
 <!-- END GENERATED -->
 
@@ -105,12 +106,12 @@ IP-ADC(2):
 <!-- GENERATED:method:IP-ADC(2) -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Incore levels | 3, 4, 5 |
 | Properties | none yet |
-| Analytic gradients | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| Analytic gradients | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Symmetry | symmetry kernel |
 <!-- END GENERATED -->
 
@@ -119,12 +120,12 @@ EA-ADC(2):
 <!-- GENERATED:method:EA-ADC(2) -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Incore levels | 3, 4, 5 |
 | Properties | none yet |
-| Analytic gradients | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| Analytic gradients | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Symmetry | symmetry kernel |
 <!-- END GENERATED -->
 
@@ -133,9 +134,9 @@ DEA-ADC(2):
 <!-- GENERATED:method:DEA-ADC(2) -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd |
+| References | RHF, DHF, X2CAMF, UHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Incore levels | 5, 4 |
 | Properties | none yet |
 | Analytic gradients | not yet |

@@ -14,13 +14,13 @@ geometries with them.
 <!-- GENERATED:gradients -->
 | Method | References | Integrals | Incore levels |
 |---|---|---|---|
-| HF | RHF, DHF, X2CAMF | RHF: exact, ri<br>DHF: exact, ri<br>X2CAMF: exact, ri | - |
-| MP2 | RHF, DHF, X2CAMF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd | 4, 5 |
-| CCSD | RHF, DHF, X2CAMF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd | 5 |
-| CCSD(T) | RHF, DHF, X2CAMF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd | 5 |
-| EE-ADC(2) | RHF, DHF, X2CAMF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd | 5 |
-| IP-ADC(2) | RHF, DHF, X2CAMF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd | 5 |
-| EA-ADC(2) | RHF, DHF, X2CAMF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd | 5 |
+| HF | RHF, DHF, X2CAMF, UHF | RHF: exact, ri<br>DHF: exact, ri<br>X2CAMF: exact, ri<br>UHF: exact, ri | - |
+| MP2 | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 4, 5 |
+| CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
+| CCSD(T) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
+| EE-ADC(2) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
+| IP-ADC(2) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
+| EA-ADC(2) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
 <!-- END GENERATED -->
 
 With an RHF reference both Hamiltonians work (`nonrel` and `sfx2c1e`). Frozen
