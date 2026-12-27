@@ -1,0 +1,14 @@
+! DIP-IHFSCCSDT sto-3g RHF
+
+%cc
+nroots 3
+fs_nacto 3
+eom_spin triplet
+symmetry auto
+end
+
+*xyz 0 1
+O 0.0  0.0000  0.1173
+H 0.0  0.7572 -0.4692
+H 0.0 -0.7572 -0.4692
+*

@@ -48,6 +48,9 @@ mirror operations is used.
 - **Checks.** If the SCF solution does not have the symmetry (a symmetry-broken
   solution, or a geometry that is only nearly symmetric) by more than `symmetry_tol`,
   the run stops and says so; use a subgroup or `symmetry none`.
+- **Open shells with X2CAMF.** The SCF itself is kept in the irreps, with the spin along the
+  z axis of the symmetry frame. Without `symmetry` a lower solution of lower symmetry is
+  possible (see [references](references.md#open-shells)).
 - **Occupations (RHF).** `occupation A1 2 B1 1 B2 1 A2 1` fixes the number of doubly
   occupied orbitals per irrep (to reach a state the aufbau principle does not give).
 

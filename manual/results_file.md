@@ -37,7 +37,10 @@ input frame, also with `symmetry`). With `dipole` each result has `properties`:
 `polarizabilities`, one entry per state: `state` (`"ground"` or the root number),
 `energy` (excited states, Eh), `frequencies` (Eh), `damping` (Eh), `alpha`
 (`[frequency][3][3]`, a.u.), `alpha_imag` (with damping), and `degenerate_roots` when
-averaged over a degenerate set. A geometry optimisation adds
+averaged over a degenerate set. With the orbital-relaxed static limit (`polar_static`)
+there are also `alpha_isr` (the response without it), `alpha_isr_static` and
+`alpha_relaxed_static` (both `[3][3]`, $\omega=0$): `alpha` = `alpha_isr` +
+`alpha_relaxed_static` − `alpha_isr_static`. A geometry optimisation adds
 
 ```text
 "optimization": {"converged": true, "cycles": 5, "convergence": "normal",

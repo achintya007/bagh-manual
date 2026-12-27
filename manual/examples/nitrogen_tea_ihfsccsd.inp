@@ -1,0 +1,11 @@
+! TEA-IHFSCCSD 6-31g X2CAMF
+
+%cc
+nroots 20
+fs_nactv 6
+symmetry auto
+end
+
+*xyz 3 1
+N 0.0 0.0 0.0
+*

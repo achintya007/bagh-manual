@@ -1,0 +1,13 @@
+! EE-STEOM-CCSD 6-31g X2CAMF
+
+%cc
+nroots 4
+fs_nacto 4
+fs_nactv 4
+end
+
+*xyz 0 1
+O 0.0 0.0000  0.1173
+H 0.0 0.7572 -0.4692
+H 0.0 -0.7572 -0.4692
+*

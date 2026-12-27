@@ -27,6 +27,29 @@ a lower `incore_level` (see [Run settings](run_settings.md)).
 RHF is for closed shells. Add `! UHF` or `! ROHF` for a molecule with unpaired electrons
 (see [UHF and ROHF](references.md)).
 
+## "functional, xc, dh_os, dh_ss and dh_mu belong to the Kohn-Sham reference ..."
+
+Add `! RKS`, or put the name of the functional on the `!` line (`! PBE-P86`; with `! X2CAMF`
+the Kohn–Sham spinors); see
+[double hybrids](methods/double_hybrids.md). "... is not available with a Kohn-Sham
+reference" means that the keyword named has no double-hybrid version.
+
+## "xc = ...: libxc's range-separated and non-local functionals are not available"
+
+Write the functional as a global one (`%xc 0.5*HF+0.5*PBE,0.75*P86`) and give the range
+separation with `dh_mu`. "dh_mu needs a functional and a coefficient of HF ..." means that `xc`
+has no exact exchange or no DFT part.
+
+## "dh_laplace ..."
+
+The $O(N^4)$ algorithm needs a functional without same-spin terms (`%dh_ss 0`, or
+`! RS-PBE-P86-SOS`) and `df true` or `cd true`. "a root starts at ... not below the lowest double
+excitation": the Laplace transform exists only below twice the HOMO–LUMO gap. Ask for fewer
+roots or set `%dh_laplace false`. "the response at ... is not below the lowest double
+excitation" is the same limit for polarisabilities, where the frequency adds to the energy
+of the highest root: lower `polar_freq` or `nroots`.
+"laplace_tol ... cannot be reached" has the same cause: loosen `laplace_tol`.
+
 ## "... with a ROHF reference: not available for correlated methods ..."
 
 Symmetry, frozen natural orbitals and polarisabilities assume Hartree–Fock spin orbitals
@@ -82,6 +105,15 @@ EA and DEA, `cis(d)` only for EE and `pp-tda(d)` only for DEA (see
 The overlap is below 0.5: no root of the target in the truncated space looks like the
 low-level state the space was built for. The state changes character between the two
 methods, or it lies above the roots solved. Raise `fno_ss_extra` (more roots per space) or keep more virtuals.
+
+## "polar_static relaxed: ..."
+
+The orbital-relaxed static limit follows every state through small electric fields
+([Properties](properties.md)). "root ... cannot be followed in the field": the field mixes the
+state with one close by, so its static polarisability is large and strongly field dependent.
+Use a smaller `polar_step` or more `nroots`; `polar_static isr` leaves the relaxation out. "the
+degenerate set ... is not complete" or "was not found again": raise `nroots`. "EE-ADC(2) with
+RHF or RKS": other methods and references have the response only.
 
 ## Finite-field dipoles or polarisabilities look noisy
 

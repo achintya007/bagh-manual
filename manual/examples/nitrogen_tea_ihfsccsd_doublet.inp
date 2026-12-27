@@ -1,0 +1,11 @@
+! TEA-IHFSCCSD 6-31g RHF
+
+%cc
+nroots 8
+fs_nactv 3
+eom_spin doublet
+end
+
+*xyz 3 1
+N 0.0 0.0 0.0
+*

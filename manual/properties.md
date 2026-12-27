@@ -17,12 +17,16 @@ integrals are computed).
 | Method | Reference | Integrals | dipole |
 |---|---|---|---|
 | HF | RHF, DHF, X2CAMF, UHF | exact, ri | SCF |
-| MP2 | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
+| CIS | RHF, DHF, X2CAMF, UHF | exact, ri | unrelaxed, relaxed |
+| MP2 | RHF, DHF, X2CAMF, X2CAMF-KS, UHF | exact, ri, cd | unrelaxed, relaxed |
 | CCSD | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
 | CCSD(T) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
+| EE-ADC(2) | RHF, RKS | exact, ri, cd | unrelaxed, relaxed |
 | QUCCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | unrelaxed |
 | EE-QUCCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | unrelaxed |
-| EE-EOM-CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | unrelaxed |
+| EE-EOM-CCSD | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
+| IP-EOM-CCSD | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
+| EA-EOM-CCSD | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
 <!-- END GENERATED -->
 
 For HF the two are the same (the SCF dipole is printed once). The unrelaxed
@@ -230,6 +234,8 @@ the qUCCSD amplitudes and matrix).
 | `polar_damping` | damping $\gamma$ in Eh (default 0); $\gamma>0$ gives the complex $\alpha(\omega+i\gamma)$ |
 | `polar_states` | excited states, numbered as in the state table: `1`, `1-3`, `1,4` |
 | `polar_convergence` | residual of the linear equations relative to the right-hand side (default $10^{-7}$) |
+| `polar_static` | static limit, EE-ADC(2): `auto`, `isr`, `relaxed` (see below) |
+| `polar_step` | field step of `relaxed` (default 0.002 a.u.) |
 
 These keywords were called `adc_polar`, `adc_polar_freq`, ... before CCSD response was
 added. The old names are still accepted.
@@ -321,6 +327,40 @@ Benzene/cc-pVDZ (RI, D2h), with the settings above:
 - With symmetry: peak memory 396 MB against 524 MB in C1, and 23 s in total against 21 s.
 - The symmetry excitation energies are faster than the C1 ones, while the response itself
   takes about twice as long. The cause is the small block matrix products at this size.
+
+### Orbital-relaxed static limit
+
+The response of the ADC(2) matrix has the poles and transition moments of ADC(2), but the
+orbitals do not respond to the field. Its static limit is therefore not the second
+derivative of the ADC(2) energy, and for excited states the difference is large (water
+6-31G, $\alpha_{zz}$ of the lowest singlet: 2.35 a.u. from the response, 3.30 from the
+energy). `polar_static relaxed` replaces the static limit and keeps the dispersion:
+
+$$\boldsymbol\alpha(\omega+i\gamma)=\boldsymbol\alpha_\mathrm{relaxed}(0)
++\boldsymbol\alpha_\mathrm{ISR}(\omega+i\gamma)-\boldsymbol\alpha_\mathrm{ISR}(0),\qquad
+\boldsymbol\alpha_\mathrm{relaxed}(0)=\frac{d\boldsymbol\mu}{d\mathbf F}=-\frac{d^2E}{d\mathbf F^2}.$$
+
+The poles and residues stay those of ADC(2). The correction does not depend on the
+frequency. $d\boldsymbol\mu/d\mathbf F$ comes from
+analytic orbital-relaxed dipole moments at twelve field points (four-point differences,
+step `polar_step`) and one calculation without a field. One set of calculations serves the
+ground state and all states of `polar_states`.
+
+| `polar_static` | static limit |
+|---|---|
+| `auto` (default) | `relaxed` for [double hybrids](methods/double_hybrids.md), `isr` otherwise |
+| `isr` | of the ADC(2) response, as described above |
+| `relaxed` | the energy derivative; EE-ADC(2) with RHF or RKS, singlets and triplets |
+
+- In the field, states are followed by the overlap of their singles with those of the states
+  without a field, and a degenerate set as a whole. The run stops when a state cannot be
+  followed (overlap below 0.5).
+- The output gives both static values and the asymmetry of $d\mu_c/dF_d$, a measure of the
+  numerical error. A state with a large hyperpolarisability needs a smaller `polar_step`.
+- The calculations in the field run without symmetry and need the memory of the
+  [gradient](gradients.md) at incore level 5.
+- The relaxed values agree with second derivatives of the energies to $3\times10^{-5}$ a.u.
+  (water and HNO, STO-3G; ground state and lowest excited state).
 
 With `polar excited` or `all`, the excitation energies are converged to at least
 $10^{-10}$ Eh (residual $10^{-7}$). The C++ response then uses those states directly. The

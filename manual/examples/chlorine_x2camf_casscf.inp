@@ -1,0 +1,12 @@
+# spin-orbit splitting of the chlorine atom: average of the six 2P states
+! CASSCF X2CAMF cc-pVDZ RI SYM
+
+%casscf
+  ncas        3
+  nelecas     5
+  cas_nroots  6
+end
+
+*xyz 0 2
+Cl  0.0  0.0  0.0
+*

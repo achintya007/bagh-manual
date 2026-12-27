@@ -1,0 +1,8 @@
+! X2CAMF CCSD(T) cc-pvdz
+%fc true
+%symmetry auto
+%maxcore 2000
+
+*xyz 0 3
+O  0.0  0.0  0.0
+*

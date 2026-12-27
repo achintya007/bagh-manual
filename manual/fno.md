@@ -35,7 +35,8 @@ built only once per job.
 For excited-state methods the ground-state correlation energy is corrected. The
 excitation, ionisation and attachment energies are those of the kept space. This includes
 the ionisation methods IP-ADC(2), IP- and DIP-EOM-CCSD and IP- and DIP-EOM-CCSDT
-(`! FNS-DIP-EOM-CCSD`), with or without symmetry.
+(`! FNS-DIP-EOM-CCSD`), and [Fock-space CC and STEOM-CC](methods/fscc.md) in every sector
+(`! FNO-EE-STEOM-CCSD`), with or without symmetry.
 
 ## Choosing the kept virtuals
 

@@ -1,0 +1,5 @@
+! MP2 def2-SVP                # I: def2 potential for 28 core electrons, automatically
+*xyz 0 1
+I   0.0000   0.0000   0.0000
+H   0.0000   0.0000   1.6100
+*

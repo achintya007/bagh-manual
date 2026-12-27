@@ -92,12 +92,12 @@ EE-ADC(2):
 <!-- GENERATED:method:EE-ADC(2) -->
 |  |  |
 |---|---|
-| References | RHF, DHF, X2CAMF, UHF |
-| Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e |
-| Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
+| References | RHF, RKS, DHF, X2CAMF, UHF |
+| Hamiltonians | RHF: nonrel, sfx2c1e<br>RKS: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e |
+| Integrals | RHF: exact, ri, cd<br>RKS: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Incore levels | 3, 4, 5 |
-| Properties | [polarisability](../properties.md#adc2-and-ee-quccsd-polarisabilities) (ground, excited) |
-| Analytic gradients | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
+| Properties | dipole, [polarisability](../properties.md#adc2-and-ee-quccsd-polarisabilities) (ground, excited) |
+| Analytic gradients | RHF: exact, ri, cd<br>RKS: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Symmetry | symmetry kernel |
 <!-- END GENERATED -->
 
@@ -203,9 +203,12 @@ strength (IP, EA), the oscillator strength (EE) and the dominant singles compone
   (incore 5).
 - No CVS for EA or DEA. DEA-ADC(2) has no symmetry kernel (with `symmetry auto` it runs
   the dense kernel), no gradients and no properties beyond the pole strengths. Excited-state properties: oscillator strengths and dipole
-  polarisabilities (`polar`, also on the symmetry kernels); no excited-state
-  dipole moments yet.
+  polarisabilities (`polar`, also on the symmetry kernels); for RHF
+  EE also the dipole moments of the ground state and of root `grad_root` (`dipole`), in a run
+  that then prints no oscillator strengths.
 - Gradients (`task gradient` / `geomopt`, root `grad_root`), no CVS: EE for RHF
   singlets with exact integrals (Python implementation only, `backend py`); EE, IP and
   EA for spinor references (X2CAMF, DHF) with exact, RI or Cholesky integrals, both
   backends (IP / EA: averaged over the Kramers pair). See [Gradients](../gradients.md).
+- Kohn–Sham orbitals (RKS): singlet and triplet EE-ADC(2) only, see
+  [double hybrids](double_hybrids.md).

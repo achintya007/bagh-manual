@@ -106,7 +106,9 @@ Those of [CCSD](ccsd.md) (`cc_convergence`, `cc_convergence_r`, `cc_max_cycle`,
   the triples, which halves the $o v^4$ matrix products. It computes only the virtual
   triples $a < b < c$, and it forms the terms that depend only on the third occupied
   index once per index instead of once per ordering. With $i > j > k$ this gives about
-  a two-fold speed-up of the triples.
+  a two-fold speed-up of the triples. The symmetry kernel
+  packs the pairs in the same way. With RI, X2CAMF and 4 threads, water takes 2.3 s (dense
+  2.8 s) in cc-pVDZ, and 13 s and 370 MB (dense 24 s and 1140 MB) in aug-cc-pVDZ.
 - The $T_1$-dressed integral blocks are formed every iteration from the integrals of
   all active orbitals: the Mulliken array ($n^4$ for $n$ active orbitals) with exact
   integrals, the 3-centre factor ($n^2 N_\mathrm{aux}$) with RI or Cholesky. RI or

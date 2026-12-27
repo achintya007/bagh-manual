@@ -8,6 +8,15 @@ The SCF is converged to `scf_conv` (default $10^{-10}$ $E_h$) within `scf_maxite
 iterations; with `DF` it is density fitted with the `jkbasis` auxiliary basis.
 An SCF that stalls just above a tight threshold is restarted once with a new DIIS space.
 
+## RKS (double hybrids)
+
+Closed-shell restricted Kohn–Sham, for [double-hybrid EE-ADC(2)](methods/double_hybrids.md)
+only. Request it with a functional name on the `!` line (`! PBE-P86`) or with `! RKS` and
+`%functional`. The integration grid is set by `grid_level` (default 5). The total energy of
+the SCF is the Kohn–Sham part of the functional; the second-order part is added by the
+method. With range separation (`! RS-PBE-P86`, `dh_mu`) the exact exchange has the operator
+$[a+(1-a)\,\mathrm{erf}(\mu r)]/r$ and the functionals are short-range ones.
+
 ## UHF and ROHF (open shells)
 
 Unrestricted and restricted open-shell Hartree–Fock for molecules with unpaired
@@ -69,7 +78,7 @@ Chemistry* (Oxford, 2007), ch. 14.
 
 ## X2CAMF (two-component)
 
-Closed-shell two-component spinor Hartree–Fock with the X2CAMF Hamiltonian:
+Two-component spinor Hartree–Fock with the X2CAMF Hamiltonian:
 exact two-component theory with spin–orbit coupling from atomic mean fields
 (computed with socutils, as in BAGH 0.x). Request it with `! X2CAMF`
 (or `! SOC-X2CAMF ... spinor`, the BAGH 0.x spelling) or `%reference x2camf`.
@@ -90,6 +99,18 @@ exact two-component theory with spin–orbit coupling from atomic mean fields
   %x2c_type x2cmp
   %gaunt true
   ```
+- **j-adapted basis sets.** In heavy elements the p1/2 and p3/2 (d3/2 and d5/2, ...)
+  radial functions differ, and contractions common to both are poor. Sets contracted
+  separately for each j (CFOUR GENBAS sets named `...-SO`) can be used with this reference,
+  for energies and gradients:
+
+  ```text
+  ! X2CAMF CCSD(T) PVTZ-SO
+  %basis_file GENBAS
+  %element_basis H cc-pvtz
+  ```
+
+  Uncontracted sets (`unc-...`) need no such treatment.
 - The atomic mean field, a two-electron contribution, enters the SCF **total energy**
   as a one-electron term, without the factor ½ of the two-electron energy. With
   `gaunt` or `breit` the total energy therefore shifts by about twice the value of
@@ -103,6 +124,31 @@ exact two-component theory with spin–orbit coupling from atomic mean fields
 References: L. Cheng and J. Gauss, *J. Chem. Phys.* **135**, 084114 (2011);
 J. Liu and L. Cheng, *J. Chem. Phys.* **148**, 144108 (2018);
 K. Zhang and L. Cheng, *J. Phys. Chem. A* **126**, 4537 (2022).
+
+### Open shells
+
+With a multiplicity other than 1 the determinant is Kramers unrestricted, the spinor
+counterpart of UHF. A spinor SCF knows only the number of electrons; the multiplicity
+enters through the initial guess, which has multiplicity − 1 electrons with parallel spins.
+
+- Spin is not a good quantum number, so ⟨S²⟩ is printed, and the output has a **warning** if
+  it is far from the value of the multiplicity: the SCF then went to another state.
+- **Atoms.** The electrons per $m_j$ and parity are fixed, with or without `symmetry`. The
+  low determinants of the open shells, in the orbitals of a spherically averaged SCF, are
+  relaxed, and the lowest is taken; the output lists them. It is one determinant, not
+  an average over the $J$ levels of the term, and in general not an eigenfunction of $J^2$.
+- **Linear molecules.** Without `symmetry` the determinant of a Π radical usually breaks the
+  axial symmetry (in cc-pVDZ this lowers NO by 0.5 and HCl⁺ by 4 mEh); with `symmetry auto`
+  $m_j$ is kept. Use the same setting for energies that are compared.
+- As with UHF there can be several solutions, and the lowest one is not guaranteed. Check
+  ⟨S²⟩ and compare energies at different geometries. The state cannot be chosen in the
+  input yet.
+- The methods for closed shells only (such as FSCC and STEOM) stop with a message.
+
+The triplet ground state of the oxygen atom:
+
+```{literalinclude} examples/oxygen_atom_x2camf_triplet.inp
+```
 
 ### X2C levels (`x2c_type`)
 
@@ -134,7 +180,7 @@ not offered.)
 | `hamiltonian` | Meaning | How to request |
 |---|---|---|
 | `nonrel` | non-relativistic (default for RHF, UHF and ROHF) | — |
-| `sfx2c1e` | spin-free exact two-component Hamiltonian in its one-electron variant (SFX2C1e): scalar-relativistic effects (RHF, UHF, ROHF) | `%hamiltonian sfx2c1e`, `! SFX2C1E`, or `x2c true` (BAGH 0.x keyword) |
+| `sfx2c1e` | spin-free exact two-component Hamiltonian in its one-electron variant (SFX2C1e): scalar-relativistic effects (RHF, UHF, ROHF, RKS) | `%hamiltonian sfx2c1e`, `! SFX2C1E`, or `x2c true` (BAGH 0.x keyword) |
 | `dirac-coulomb` | four-component Dirac–Coulomb (DHF; the only choice for DHF, used automatically) | `! DHF` |
 | X2C levels | two-component X2C Hamiltonians for the X2CAMF reference (table above) | `! X2CAMF` and `%x2c_type ...` |
 

@@ -1,0 +1,26 @@
+! MP2 RI
+%basis
+  Basis "def2-SVP"            # all atoms
+  AuxJK "def2/JK"             # fitting set of the SCF
+  AuxC  "def2-SVP/C"          # fitting set of MP2
+  NewGTO O "def2-TZVP" end    # another set for one element
+  AddGTO H                    # extra functions
+    S 1
+      1  0.0350  1.0
+  end
+end
+*xyz 0 1
+O   0.0000   0.0000   0.1173
+H   0.0000   0.7572  -0.4692
+H   0.0000  -0.7572  -0.4692
+  NewGTO                      # this hydrogen only
+    S 3
+      1  13.0107010  0.19682158E-01
+      2   1.9622572  0.13796524
+      3   0.44453796 0.47831935
+    S 1
+      1   0.12194962 1.0
+    P 1
+      1   0.8000000  1.0
+  end
+*

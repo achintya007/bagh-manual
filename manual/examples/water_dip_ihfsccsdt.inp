@@ -1,0 +1,13 @@
+! DIP-IHFSCCSDT sto-3g X2CAMF
+
+%cc
+nroots 6
+fs_nacto 6
+symmetry auto
+end
+
+*xyz 0 1
+O 0.0  0.0000  0.1173
+H 0.0  0.7572 -0.4692
+H 0.0 -0.7572 -0.4692
+*

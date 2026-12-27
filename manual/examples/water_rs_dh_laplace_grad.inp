@@ -1,0 +1,14 @@
+! EE-ADC(2) RS-PBE-P86-SOS cc-pvdz DF Bohr
+%maxcore 2000
+%fc true
+%nroots 2
+%dh_laplace true
+%task gradient
+%grad_root 1
+%dipole relaxed
+
+*xyz 0 1
+O  0.000000000000  -0.143225816552   0.000000000000
+H  1.638036840407   1.136548822547  -0.000000000000
+H -1.638036840407   1.136548822547  -0.000000000000
+*

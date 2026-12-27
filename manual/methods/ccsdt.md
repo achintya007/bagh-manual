@@ -12,14 +12,17 @@
 - `DIP-EOM-CCSDT`, `DEA-EOM-CCSDT`: double ionization and double electron-attachment
   energies (2h + 3h1p + 4h2p, and 2p + 3p1h + 4p2h).
 
-All of them use the spin-orbital equations for every reference: Kramers-paired spinors for
-DHF and X2CAMF (complex), and the alpha and beta spin orbitals of every orbital for RHF
-(real). The output lists the MP2 (start) and CCSDT correlation energies and, for the EOM
+With RHF, `CCSDT` and `IP-EOM-CCSDT` use closed-shell (spin-adapted) equations over spatial
+orbitals, with and without point-group symmetry: much less memory and time, and every IP state is
+a doublet listed once. The other sectors and `eom_hbar ccsd` use the alpha and beta spin orbitals
+of every orbital (real). DHF and X2CAMF use spinors (complex). The output lists the MP2
+(start) and CCSDT correlation energies and, for the EOM
 methods, the state table of [EOM-CCSD](eom_ccsd.md) (for IP / EA / DIP / DEA the
 energies are those of the ionized or attached states relative to the CCSDT ground
-state). With an RHF reference the
-singles labels name spin orbitals, e.g. `5a -> 6b` (orbital 5, spin alpha, to orbital 6,
-spin beta), and singlet and triplet states appear together (each triplet three times).
+state). With RHF spin orbitals the
+singles labels name them, e.g. `5a -> 6b` (orbital 5, spin alpha, to orbital 6,
+spin beta), and singlet and triplet states appear together (each triplet three times, each
+doublet of IP and EA twice).
 
 ## Theory and references
 
@@ -182,7 +185,12 @@ The same molecule with DIP-EOM-CCSDT (method `IP-EOM-CCSDT`, `EA-EOM-CCSDT` or
 
 ## Cost and practical advice
 
-- Each iteration costs $O(o^3 v^5)$ (the four-virtual ladder of the triples) and
+- For RHF the closed-shell equations need $\tfrac12 O^3 V^5$ and
+  $2\,O^4 V^4$ multiplications per iteration, with $O$ and $V$ counted in spatial orbitals, and
+  store $\tfrac16 O^3 V^3$ triples amplitudes. The points below on stored integrals and
+  amplitudes describe the spin-orbital programs; the levels 5 and 4 mean the same.
+- Each iteration of the spin-orbital programs costs $O(o^3 v^5)$ (the four-virtual ladder of
+  the triples) and
   $O(o^4 v^4)$; with $o$ and $v$ counted in spin orbitals.
 - Only the unique triples amplitudes are stored, $t_{ijk}^{abc}$ with $i<j<k$ and
   $a<b<c$, 36 times fewer than the full array; the triples residual is built for one
@@ -218,8 +226,10 @@ The same molecule with DIP-EOM-CCSDT (method `IP-EOM-CCSDT`, `EA-EOM-CCSDT` or
 - With `symmetry auto` (or a D2h subgroup) CCSDT and EE-EOM-CCSDT run in symmetry blocks:
   integrals (or the RI / Cholesky factors), amplitudes, intermediates and the triples are
   stored only where the point group allows them, and each block is contracted on its own.
-  For RHF the spin orbitals also carry their spin, so blocks that change $S_z$ are never
-  stored. EE-EOM-CCSDT solves each symmetry of the excitation separately (for RHF also
+  The closed-shell equations of RHF use the irreps of the spatial orbitals: each irrep of the
+  ionized orbital is solved separately, and each doublet is labelled with its irrep. In the
+  other sectors of RHF the spin orbitals also carry their spin, so blocks that change $S_z$ are
+  never stored. EE-EOM-CCSDT solves each symmetry of the excitation separately (for RHF also
   the $M_S = \pm 1$ excitations) and reports the lowest `nroots` over all of them, each
   labelled with its irrep. IP, EA, DIP and DEA-EOM-CCSDT do the same with the symmetry of
   the removed or added electrons (for RHF the states of each $M_S$ separately: $\pm 1/2$

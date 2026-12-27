@@ -15,12 +15,16 @@ geometries with them.
 | Method | References | Integrals | Incore levels |
 |---|---|---|---|
 | HF | RHF, DHF, X2CAMF, UHF | RHF: exact, ri<br>DHF: exact, ri<br>X2CAMF: exact, ri<br>UHF: exact, ri | - |
-| MP2 | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 4, 5 |
+| CIS | RHF, DHF, X2CAMF, UHF | RHF: exact, ri<br>DHF: exact, ri<br>X2CAMF: exact, ri<br>UHF: exact, ri | 5 |
+| MP2 | RHF, DHF, X2CAMF, X2CAMF-KS, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>X2CAMF-KS: exact, ri, cd<br>UHF: exact, ri, cd | 4, 5 |
 | CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
 | CCSD(T) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
-| EE-ADC(2) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
+| EE-ADC(2) | RHF, RKS, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>RKS: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
 | IP-ADC(2) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
 | EA-ADC(2) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
+| EE-EOM-CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
+| IP-EOM-CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
+| EA-EOM-CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
 <!-- END GENERATED -->
 
 With an RHF reference both Hamiltonians work (`nonrel` and `sfx2c1e`). Frozen
@@ -159,6 +163,14 @@ $3\times10^{-6}$ at `cd_threshold 1e-3`, $3\times10^{-7}$ at `1e-5` (the default
 and $3\times10^{-8}$ at `1e-6` $E_h/a_0$. Its derivative integrals cost as much
 as with exact integrals; the savings are in the MP2 part.
 
+### CIS (excited states)
+
+The gradient of $E_{\mathrm{HF}} + \omega$ of root `grad_root` for RHF (singlets and
+triplets, `adc_spin`), UHF, X2CAMF and DHF, with exact integrals or `DF`, frozen core
+included. Everything is computed from atomic orbital integrals, so it is the cheapest
+excited-state gradient. It agrees with four-point finite differences to about
+$10^{-9}\ E_h/a_0$. States are followed as for ADC(2). See [CIS](methods/cis.md).
+
 ### ADC(2) (excited, ionised and electron-attached states)
 
 The gradient of the total energy $E_{\mathrm{HF}} + E_{\mathrm{MP2}} + \omega$ of
@@ -173,7 +185,8 @@ orbital response and derivative integrals as CCSD. The analytic gradient agrees 
 four-point finite differences to about $10^{-9}\ E_h/a_0$. For the finite
 differences, the SCF must be converged tightly: the excitation energy is first order
 in the SCF orbital gradient. Geometry optimisation follows root `grad_root` by its
-number. When states cross, the optimisation can move to another state. A root
+number, or with symmetry by its symmetry (see [Symmetry](#symmetry) below). Without symmetry the
+optimisation can move to another state when states cross. A root
 degenerate with a neighbour gets a warning, since its individual gradient is not
 well defined. With spin–orbit coupling the components of a triplet are split only
 slightly (in water about $10^{-7}\ E_h$), so pick `grad_root` outside such a set.
@@ -181,6 +194,10 @@ The C++ kernel is the default for both RHF and spinor references.
 
 Spinor references use the spin-orbital form of the same Lagrangian, with complex
 amplitudes and the spinor orbital response of the CCSD gradient.
+
+`grad_root 0` gives the gradient of the ground state (EE-ADC(2) only): that of MP2, or of the
+double hybrid. Gradients on Kohn–Sham orbitals are described with the
+[double hybrids](methods/double_hybrids.md).
 
 IP-ADC(2) and EA-ADC(2) gradients (RHF and spinor references) work the same way for the
 total energy $E_{\mathrm{HF}} + E_{\mathrm{MP2}} + \omega$ of the ionised or
@@ -201,6 +218,58 @@ $10^{-8}\ E_h/a_0$.
 - I. E. Brumboiu, D. R. Rehn, A. Dreuw, Y. M. Rhee and P. Norman, *J. Chem. Phys.*
   **155**, 044106 (2021) (ADC gradients; here without the core–valence separation).
 - D. R. Rehn and A. Dreuw, *J. Chem. Phys.* **150**, 174110 (2019).
+
+### EOM-CCSD (excited, ionised and electron-attached states)
+
+The gradient of the total energy $E_{\mathrm{HF}} + E_{\mathrm{CCSD}} + \omega$ of one state,
+root `grad_root` (numbered from 1 in energy order, at most `nroots`), for EE-, IP- and
+EA-EOM-CCSD with exact, RI or Cholesky integrals, frozen core included:
+
+- RHF: singlets and triplets (`eom_spin`) for EE, doublets for IP and EA, with equations
+  integrated over spin;
+- spinor references (X2CAMF, DHF) and UHF: the spin-orbital equations.
+
+$\bar H$ is not Hermitian, so the state has a right and a left eigenvector,
+$\omega = \langle L|\bar H|R\rangle$ with $\langle L|R\rangle = 1$. The energy is written as
+
+$$
+\mathcal{L} = E_{\mathrm{CCSD}}(t) + \omega(t) + \sum_\mu z_\mu \Omega_\mu(t),
+$$
+
+where $\Omega_\mu = 0$ are the CCSD amplitude equations. $\omega$ is stationary in $L$ and $R$;
+stationarity in $t$ gives one set of linear equations for $z$: the CCSD $\Lambda$ equations
+with the extra sources $\partial\omega/\partial t$. The unrelaxed densities are those of CCSD
+with $z$ in place of $\Lambda$ plus the explicit derivatives of $\omega$, and go through the
+same orbital response and derivative integrals as the CCSD gradient. RI and Cholesky never
+form an array with four virtual indices.
+
+A run costs the CCSD amplitudes, the Davidson iterations for all roots, the left
+eigenvectors, one set of $\Lambda$-like equations and the densities. With `symmetry auto` all
+of these run in symmetry blocks; the orbital response and the derivative integrals do not.
+Everything is in memory (incore level 5).
+
+With an X2CAMF or DHF reference every IP or EA state is a Kramers pair; the densities are
+averaged over the pair, as for ADC(2), and `nroots` must include the partner of `grad_root`.
+Geometry optimisation follows the state as for ADC(2), and a root degenerate with a
+neighbour gets a warning: the gradient of one component is not well defined unless symmetry
+makes the components equal. For the components of a triplet with spin–orbit coupling the
+advice given for ADC(2) applies.
+
+The gradients agree with four-point finite differences of the total energy to better than
+$5\times10^{-8}\ E_h/a_0$ (RHF, X2CAMF and DHF; exact and RI), and RHF `sfx2c1e` gradients with
+spin-free X2CAMF ones. With Cholesky integrals the gradient is the derivative at fixed
+pivots and approaches the exact one as `cd_threshold` decreases; at the default threshold the
+difference from finite differences is up to about $10^{-4}\ E_h/a_0$ for small molecules, as for
+CCSD, because the pivots themselves change with the geometry. The dipole moments
+of the state (relaxed and unrelaxed) are printed with the gradient when `dipole` is set; IP and EA
+energy runs with `dipole` give them too (EE energy runs: transition moments).
+
+```{literalinclude} examples/water_ip_eom_ccsd_grad.inp
+:language: text
+```
+
+- J. F. Stanton and J. Gauss, *J. Chem. Phys.* **100**, 4695 (1994) (EOM-CCSD gradients).
+- J. F. Stanton and J. Gauss, *J. Chem. Phys.* **101**, 8938 (1994) (ionised states).
 
 ## Theory and references
 
@@ -255,6 +324,29 @@ a bend becomes linear during the optimisation, the coordinates are rebuilt and
 the model Hessian restarts (printed). With `geom_coords cartesian` the steps
 are in Cartesian coordinates, translations and rotations projected out.
 
+### Symmetry
+
+With `symmetry auto` (or a group name) the correlated methods run in symmetry blocks at every
+geometry. The point group and the symmetry axes are those of the starting structure:
+
+- **The point group may not change.** If a geometry on the way has another point group, lower
+  or higher (a bent molecule that becomes linear, for example), the run stops with an error
+  that names both groups. The geometries so far are in the `.opt.xyz` file; `symmetry none`
+  optimises through the change.
+- **The result is a minimum among structures of that symmetry.** It can be a saddle point when
+  the symmetry is lifted. To test this, distort the structure and optimise with
+  `symmetry none`.
+- **Excited, ionised and attached states are followed by symmetry** where the state table has
+  symmetry labels (ADC(2) and EOM-CCSD with their symmetry kernels). Root `grad_root` of the
+  first geometry fixes the state, for example the second B1 state, and the later cycles take
+  the second B1 state whatever its number among all roots. So states of different symmetry can
+  cross without the optimisation changing state. States of the same symmetry are followed in
+  energy order. If the state rises above the `nroots` lowest roots the run stops: raise `nroots`.
+  Without symmetry the root is followed by its number, and the optimisation can jump between
+  states that cross and fail to converge.
+
+The results file has `optimization.point_group` and `optimization.state_followed`.
+
 Internal coordinates need fewer cycles for floppy molecules and complexes
 (MP2/cc-pVDZ from the same starting geometries; cycles until `normal` criteria):
 
@@ -302,7 +394,9 @@ entry (see [Results file](results_file.md)).
   CCSD and CCSD(T) (HF: exact and RI integrals; the others also Cholesky).
 - ADC(2): EE with RHF singlets and triplets and spinor references (X2CAMF, DHF),
   exact, RI or Cholesky; IP and EA with RHF (doublets) and spinor references. No CVS.
-- MP2 gradients keep all integral blocks in memory (incore levels 5 and 4);
+- MP2 gradients with exact integrals keep all integral blocks in memory (incore levels 5
+  and 4). With `DF` or `CD` (C++) the amplitudes are built in batches of occupied orbitals;
+  only the three-index factors are in memory;
   exact and Cholesky gradients compute the derivative integrals one atom at a
   time as four-index blocks (about $3\,n_A n^3$ numbers for an atom with $n_A$ of
   the $n$ basis functions).
@@ -310,5 +404,4 @@ entry (see [Results file](results_file.md)).
   frame; the CCSD amplitudes, the (T) energy and terms, $\Lambda$ and the densities,
   and the ADC(2) roots and densities, then come from the symmetry kernels, the
   orbital response and the derivative integrals run in C1);
-  the gradient is reported in the input frame. Geometry optimisation runs without
-  symmetry (`symmetry none`).
+  the gradient is reported in the input frame.

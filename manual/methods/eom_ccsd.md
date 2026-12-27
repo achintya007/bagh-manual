@@ -124,8 +124,8 @@ intermediates of $\bar H$; DIP and DEA are those of BAGH 0.x (DIP3/DEA3, without
 | Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e<br>ROHF: nonrel, sfx2c1e |
 | Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd<br>ROHF: exact, ri, cd |
 | Incore levels | 5 |
-| Properties | dipole (unrelaxed) |
-| Analytic gradients | not yet |
+| Properties | dipole |
+| Analytic gradients | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Symmetry | symmetry kernel |
 <!-- END GENERATED -->
 
@@ -160,6 +160,11 @@ RHF EE-EOM-CCSD triplets:
 :language: text
 ```
 
+## Gradients
+
+Analytic gradients and geometry optimisation (`GRAD`, `OPT`) of the state `grad_root` are
+available for EE, IP and EA: see [Gradients](../gradients.md).
+
 ## Symmetry
 
 With `symmetry auto` (or a D2h subgroup) the states are found one irreducible
@@ -192,7 +197,8 @@ The memory estimate covers all of it.
 
 - RHF: EE (singlets or triplets), IP and EA (doublets); DIP and DEA need a spinor
   reference.
-- Transition moments for EE only: no Dyson orbitals (IP, EA), no velocity gauge, no
-  excited-state dipoles or other excited-state properties, no relaxed moments.
+- Transition moments for EE only: no Dyson orbitals (IP, EA), no velocity gauge.
+  Dipole moments of a state (`dipole`; EE: together with `GRAD`) and
+  gradients for EE, IP and EA only.
 - No incore level other than 5.
 - Roots with no component in the principal space are not found (see above).

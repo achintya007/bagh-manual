@@ -1,0 +1,13 @@
+# CASSCF of N2 at a stretched bond (three bonds, three antibonds), with D2h symmetry
+! CASSCF cc-pVDZ RI SYM
+
+%casscf
+  ncas        6
+  nelecas     6
+  cas_irreps  Ag 1 B1u 1 B2g 1 B3g 1 B2u 1 B3u 1
+end
+
+*xyz 0 1
+N  0.0  0.0  0.0
+N  0.0  0.0  1.6
+*

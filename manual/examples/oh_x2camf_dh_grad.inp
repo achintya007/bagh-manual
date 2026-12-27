@@ -1,0 +1,9 @@
+! X2CAMF B2PLYP MP2 cc-pvdz DF Bohr
+%task gradient
+%dipole relaxed
+%maxcore 2000
+
+*xyz 0 2
+O  0.000000000000   0.000000000000   0.000000000000
+H  0.000000000000   0.000000000000   1.833000000000
+*
