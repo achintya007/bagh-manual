@@ -67,7 +67,7 @@ energy, also with complex orbital phases.
 | Incore levels | 5, 4, 3, 2 |
 | Properties | [polarisability](../properties.md#lr-cc3) (ground) |
 | Analytic gradients | not yet |
-| Symmetry | symmetry kernel<br>RHF: exact, ri, cd<br>DHF: none<br>X2CAMF: none<br>UHF: none<br>(others: symmetry-adapted orbitals, C1) |
+| Symmetry | symmetry kernel |
 <!-- END GENERATED -->
 
 ## Keywords used
@@ -91,7 +91,7 @@ Those of [CCSD](ccsd.md) (`cc_convergence`, `cc_convergence_r`, `cc_max_cycle`,
   orderings of $(i, j, k)$ that follow from it by permutation symmetry are not
   computed again. The third indices $k$ of each pair $(i, j)$ run in parallel; the
   result does not depend on the number of threads.
-- With symmetry (RHF; exact integrals at incore 5, RI or Cholesky at incore 5 to 3) the
+- With symmetry (exact integrals at incore 5, RI or Cholesky at incore 5 to 3) the
   triples, the integrals and the amplitudes are kept in symmetry blocks, so only the
   blocks allowed by the point group are stored and multiplied. With RI or Cholesky the
   $T_1$-dressed integrals are formed from the dressed 3-centre factors, so no

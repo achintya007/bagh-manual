@@ -123,7 +123,7 @@ intermediates of $\bar H$; DIP and DEA are those of BAGH 0.x (DIP3/DEA3, without
 | References | RHF, DHF, X2CAMF, UHF, ROHF |
 | Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e<br>ROHF: nonrel, sfx2c1e |
 | Integrals | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd<br>ROHF: exact, ri, cd |
-| Incore levels | 5 |
+| Incore levels | 5, 4, 3 |
 | Properties | dipole |
 | Analytic gradients | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd |
 | Symmetry | symmetry kernel |
@@ -143,8 +143,9 @@ CCSD. Transition moments and oscillator strengths (EE):
 [`eom_transition`](../input/keywords.md) `approximate` (default), `exact` (also
 `dipole unrelaxed`) or `none`.
 
-Orbitals in the `dominant` column are numbered from 1 over all spinors (RHF: orbitals),
-frozen core included: holes `i`, particles `a`, pairs `i,j`.
+Orbitals in the column of the dominant transitions are numbered from 1 over all spinors (RHF: orbitals),
+frozen core included: holes `i`, particles `a`, pairs `i,j`. For
+spatial orbitals the first one is also counted from HOMO and LUMO.
 
 ## Example
 
@@ -184,14 +185,24 @@ run (SCF, CCSD and EOM; C++ / Python reference): IP 1.7 s / 2.0 s, EA 2.4 / 2.7 
 EE 3.8 / 5.8 s, DIP 2.0 / 2.5 s, DEA 6.2 / 11.8 s. RHF, same molecule (nonrelativistic): EE
 singlets 0.33 / 1.1 s, triplets 0.43 / 2.5 s.
 
-Everything is held in memory (`incore 5`): the antisymmetrised integrals with up to
+At `incore 5` everything is held in memory: the antisymmetrised integrals with up to
 three virtual indices (and $vvvv$ with exact integrals, or the factors $L^P_{vv}$), the
 $\bar H$ blocks, and the Davidson space, at most `max_space` (default 60; more
 when the start vectors and the followed roots need it) vectors of the sector and as many images. A smaller `max_space`
 saves memory at the cost of more iterations. Exact transition moments add the CCSD Λ
 step, a left Davidson run of the same size, and the right and left eigenvectors; the
 approximate ones only the right and left eigenvectors and a few contractions per root.
-The memory estimate covers all of it.
+The memory estimate covers all of it. IP and DIP do not need $vvvv$ nor the $\bar H$ blocks with three
+virtual indices: they are not made, and $vvvv$ is freed after the CCSD iterations.
+
+When this does not fit in `maxcore`, the Davidson space goes to disk first and the integrals
+stay in memory: this happens within `incore 5`, for every integral type. Only if that is not
+enough is a lower level chosen. With exact integrals, `incore 4` keeps $\langle ab|cd\rangle$ on disk, and `incore 3` for a
+closed-shell RHF reference also $(ia|bc)$; they are read in batches in every Davidson step.
+The level is chosen from `maxcore` as for the ground state. The results are the same. Benzene,
+cc-pVDZ, 3 singlet states, `symmetry auto`, 8 threads: 5.7 GB and 23 s at level 5, 2.9 GB and
+30 s at level 4; most of the rest is $\bar H$. RI and Cholesky runs do not hold these integrals;
+below level 5 only their Davidson space is on disk.
 
 ## Limitations
 
@@ -200,5 +211,7 @@ The memory estimate covers all of it.
 - Transition moments for EE only: no Dyson orbitals (IP, EA), no velocity gauge.
   Dipole moments of a state (`dipole`; EE: together with `GRAD`) and
   gradients for EE, IP and EA only.
-- No incore level other than 5.
+- Spinor references keep $\langle ia||bc\rangle$ in memory at every level. Gradients run at
+  [`incore` 5 to 3](../gradients.md#memory-and-incore-levels), the Fock-space and STEOM
+  methods at `incore 5` only.
 - Roots with no component in the principal space are not found (see above).

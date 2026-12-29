@@ -206,7 +206,7 @@ The same molecule with DIP-EOM-CCSDT (method `IP-EOM-CCSDT`, `EA-EOM-CCSDT` or
     the triples space of the sector, by far the largest array; a smaller `max_space` saves memory at
     the cost of more iterations);
   - level 4: the copies of the triples are on disk (the DIIS history and the Davidson
-    space; the current amplitudes, the residual and a few trial vectors stay in memory),
+    space; the current amplitudes, their update and a few trial vectors stay in memory),
     and so are $\langle ab||cd\rangle$ and its dressed copy, read in batches of rows. For
     the EOM methods the start vectors and (not for RHF) the extra roots of the solver stay in
     memory, so the saving is largest with many Davidson vectors (large `max_space`);

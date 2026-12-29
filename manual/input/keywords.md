@@ -10,15 +10,15 @@ Every keyword can be given as a one-line `%keyword value` or inside any
 | Keyword | Type / values | Default | Meaning |
 |---|---|---|---|
 | `method` | str | `HF` | Method, given on the `!` line (e.g. `MP2`). |
-| `task` | `energy`, `gradient`, `geomopt`, `finite_field` | `energy` | What to compute: `energy`; `gradient` (analytic nuclear gradient, also `! GRAD`); `geomopt` (geometry optimisation with analytic gradients, also `! GEOMOPT` or `! OPT`); `finite_field` (dipole moment and / or polarisability as derivatives of the energy in electric fields with orbital relaxation, every method; also `! FF`, see ff_property). See Gradients and geometry optimisation, and Properties. |
-| `dipole` | `none`, `unrelaxed`, `relaxed`, `both` | `none` | Dipole moment (HF, MP2, CCSD, CCSD(T); qUCCSD and EE-qUCCSD unrelaxed only, with the dipoles of the excited states and oscillator strengths; EE-EOM-CCSD unrelaxed: transition moments and oscillator strengths; EE-ADC(2), RHF and double hybrids: the ground state and the state grad_root): `unrelaxed` (expectation value of the method's density, no orbital response), `relaxed` (with the orbital response: the energy derivative, as finite field), `both`, or `none`. Works with every task. See Properties. |
+| `task` | `energy`, `gradient`, `geomopt`, `frequencies`, `opt_freq`, `finite_field` | `energy` | What to compute: `energy`; `gradient` (analytic nuclear gradient, also `! GRAD`); `geomopt` (geometry optimisation with analytic gradients, also `! GEOMOPT` or `! OPT`); `frequencies` (harmonic frequencies and IR intensities from analytic gradients, also `! FREQ`); `opt_freq` (geometry optimisation, then frequencies, also `! OPT FREQ`); `finite_field` (dipole moment and / or polarisability as derivatives of the energy in electric fields with orbital relaxation, every method; also `! FF`, see ff_property). See Gradients and geometry optimisation, and Properties. |
+| `dipole` | `none`, `unrelaxed`, `relaxed`, `both` | `none` | Dipole moment (HF, MP2, CCSD, CCSD(T); qUCCSD and EE-qUCCSD unrelaxed only, with the dipoles of the excited states and oscillator strengths; EE-EOM-CCSD unrelaxed: transition moments and oscillator strengths; ADC(2): the state grad_root, EE with RHF or RKS also the ground state): `unrelaxed` (expectation value of the method's density, no orbital response), `relaxed` (with the orbital response: the energy derivative, as finite field), `both`, or `none`. Works with every task. See Properties. |
 | `basis` | str | `sto-3g` | Orbital basis set, given on the `!` line. |
 | `basis_file` | str |  | Basis set library in CFOUR's GENBAS format. Basis names are looked up there first, then in pyscf. Sets named `...-SO` hold separate contractions for j = l - 1/2 and j = l + 1/2 (j-adapted spinors); they need the X2CAMF reference. |
 | `element_basis` | str |  | Orbital basis of single elements in place of the one on the `!` line, e.g. `H cc-pvtz, Br PVTZ-SO`. |
 | `basis_input` | str |  | Basis sets in ORCA's style. Written as a `%basis ... end` block and as `NewGTO ... end` after an atom, which fill this keyword; see Input format. |
 | `df` | bool | `False` | Density fitting with an auxiliary basis (RI): DF-SCF (with `jkbasis`) and RI for the correlated method (with `auxbasis`). Also `! DF` or `! RI`. |
-| `auxbasis` | str |  | Auxiliary basis for density fitting. Empty: chosen automatically for the orbital basis. |
-| `jkbasis` | str |  | Auxiliary basis for DF-SCF. Empty: chosen automatically. Also on the `!` line (`...jkfit`). |
+| `auxbasis` | str |  | Auxiliary basis for density fitting. Empty: chosen automatically for the orbital basis. `AutoAux`: generated from the orbital basis. `AutoAux` on the `!` line sets this and `jkbasis`. |
+| `jkbasis` | str |  | Auxiliary basis for DF-SCF. Empty: chosen automatically. `AutoAux`: generated from the orbital basis. Also on the `!` line (`...jkfit`). |
 | `cd` | bool | `False` | Cholesky decomposition of the two-electron integrals for the correlated method (no auxiliary basis; SCF follows `df`). Also `! CD`. |
 | `cd_threshold` | float | `1e-05` | Cholesky decomposition threshold: largest remaining diagonal (Eh). |
 | `fc` | bool | `True` | Freeze core orbitals (standard chemical core; twice as many spinors for DHF). On by default (BAGH 0.x: off); `fc false` or `! NOFC` for all-electron. |
@@ -67,7 +67,7 @@ Every keyword can be given as a one-line `%keyword value` or inside any
 | `dh_ss` | float | `-1.0` | Double hybrids: factor of the same-spin second-order terms (0: scaled opposite spin, SOS). -1: the functional's. |
 | `dh_mu` | float | `-1.0` | Range-separated double hybrids: the parameter mu (1/bohr) of the operator [a + (1 - a) erf(mu r)] / r of the exact exchange and the second-order terms, a the coefficient of `HF`; the functionals of `xc` are then their short-range parts. -1: the functional's; `functional custom`: 0 (global). |
 | `dh_laplace` | bool | `False` | Double hybrids without same-spin terms (`dh_ss` 0, SOS): excitation energies, oscillator strengths, dipole moments, gradients and polarisabilities in O(N^4) steps, with the Laplace transform of the denominators. Needs `df` or `cd`. |
-| `laplace_tol` | float | `1e-05` | Largest relative error of the energy denominators with `dh_laplace` (1e-7 to 0.01); sets the number of quadrature points. |
+| `laplace_tol` | float | `1e-05` | Largest relative error of the energy denominators with `dh_laplace` and in the SOS-ADC(2) methods (1e-7 to 0.01); sets the number of quadrature points. |
 | `grid_level` | int | `5` | RKS reference: size of the integration grid of the SCF, 0 (coarse) to 9 (fine). |
 | `kernel_grid_level` | int | `3` | RKS reference: size of the grid of the exchange-correlation kernel in the excitation energies (and of its derivative in the relaxed densities), 0 to 9. |
 
@@ -112,6 +112,8 @@ Every keyword can be given as a one-line `%keyword value` or inside any
 | `adc_convergence_r` | float | `1e-05` | ADC: convergence of the residual norm in the Davidson solver. |
 | `adc_max_cycle` | int | `100` | ADC: maximum number of iterations (each solver). |
 | `adc_tdm_t2` | bool | `False` | EE-ADC(2) oscillator strengths: include the second-order doubles t2(2) in the transition density (as pyscf and adcc). One o^2 v^4 particle-particle ladder (a CCSD iteration; exact integrals need <ab|cd>), so off by default: f then changes by about 1-3 %. |
+| `sos_ct` | float | `1.3` | SOS-ADC(2): the factor c_T of the opposite-spin MP1 amplitudes in the second-order singles block. |
+| `sos_cc` | float | `1.17` | SOS-ADC(2): the factor c_c of each opposite-spin block between singles and doubles (the energies depend on its square). |
 | `adc_spin` | `singlet`, `triplet` | `singlet` | CIS and EE-ADC(2) with an RHF reference: the spin of the excited states, `singlet` or `triplet` (spin-adapted; triplet oscillator strengths are zero). Spinor references (DHF, X2CAMF) give all states together and ignore it. |
 | `cvs` | str |  | Core-valence separation: the core orbitals, numbered from 1 in energy order as in the orbital printout (spinors for DHF / X2CAMF), e.g. `1`, `1-2` or `1,3`; they must not be frozen (`fc false` or a smaller `fc_no`). Empty: no CVS. EE-ADC(2) and IP-ADC(2) only. |
 | `grad_root` | int | `1` | ADC(2) and EOM-CCSD gradients (EE, IP, EA; task gradient / geomopt): the root whose gradient is computed, numbered from 1 in energy order (at most nroots). IP / EA with spinor references: averaged over its Kramers pair. EE-ADC(2): 0 is the ground state (MP2, or the double hybrid). |
@@ -121,9 +123,9 @@ Every keyword can be given as a one-line `%keyword value` or inside any
 | `ucc_convergence_r` | float | `1e-05` | EE-qUCCSD: convergence of the residual norm in the Davidson solver. |
 | `ucc_max_cycle` | int | `100` | EE-qUCCSD: maximum number of Davidson iterations. |
 | `eom_spin` | `auto`, `singlet`, `triplet`, `doublet`, `quartet` | `auto` | EE-EOM-CCSD, EE-EOM-CC3, IHFSCCSD and STEOM-CCSD (EE, DIP, DEA), DIP-IHFSCCSDT and DIP-STEOM-CCSDT with an RHF reference (spin-adapted equations): the spin of the excited, doubly ionised or doubly attached states, `singlet` or `triplet`; triple electron attachment (TEA methods): `doublet` or `quartet`. `auto`: singlet, TEA doublet. Spinor references give all states together and ignore it. |
-| `eom_convergence` | float | `1e-08` | EOM-CCSD: convergence of each root energy (Eh) between Davidson iterations. EE-EOM-CC3: of w against the eigenvalue at w. |
-| `eomconv_r` | float | `1e-05` | EOM-CCSD, EE-EOM-CC3: convergence of the residual norm of each root in the (non-Hermitian) Davidson solver. |
-| `eom_max_cycle` | int | `100` | EOM-CCSD: maximum number of Davidson iterations (EE-EOM-CC3: also of the folded iterations). |
+| `eom_convergence` | float | `1e-08` | EOM-CCSD: convergence of each root energy (Eh) between Davidson iterations. EOM-CC3: of w against the eigenvalue at w. |
+| `eomconv_r` | float | `1e-05` | EOM-CCSD, EOM-CC3: convergence of the residual norm of each root in the (non-Hermitian) Davidson solver. |
+| `eom_max_cycle` | int | `100` | EOM-CCSD: maximum number of Davidson iterations (EOM-CC3: also of the folded iterations). |
 | `max_space` | int | `60` | EOM-CCSD / EOM-CCSDT: size of the Davidson subspace at which it restarts from the lowest Ritz vectors (raised when the start vectors and the followed roots need more). A larger space takes fewer iterations and more memory (or disk at incore 4). |
 | `eom_hbar` | `ccsdt`, `ccsd` | `ccsdt` | IP / EA / DIP / DEA-EOM-CCSDT: the ground state of the similarity-transformed Hamiltonian. `ccsdt` (default): the CCSDT amplitudes. `ccsd`: CCSD amplitudes (T3 = 0) and their Hbar, with the target-state triples (3h2p, 3p2h, 4h2p, 4p2h) kept, as EA-EOM-CCSD(3p-2h) (Gour, Piecuch, JCP 125, 234107 (2006)) and DEA-EOM-CCSD(4p-2h) (Shen, Piecuch, JCP 141, 244104 (2014)). The ground state then costs as CCSD and stores no triples amplitudes. |
 | `fs_nactv` | int | `0` | Fock-space CC / STEOM-CC: number of active virtual orbitals, the lowest ones, counted in the orbitals of the reference (spinors for DHF / X2CAMF, spatial orbitals for RHF). 0: 6 spinors or 3 spatial orbitals. |
@@ -175,6 +177,16 @@ Every keyword can be given as a one-line `%keyword value` or inside any
 | `geom_coords` | `internal`, `cartesian` | `internal` | Geometry optimisation: coordinates of the steps. `internal`: redundant internal coordinates (bonds, bends, linear bends, torsions); `cartesian`: Cartesian coordinates. |
 | `geom_conv` | `loose`, `normal`, `tight` | `normal` | Geometry optimisation: convergence criteria on the largest and root-mean-square gradient and step (see Gradients and geometry optimisation). |
 
+## Harmonic frequencies
+
+| Keyword | Type / values | Default | Meaning |
+|---|---|---|---|
+| `freq_step` | float | `0.005` | Frequencies: displacement of the atoms (bohr) in the central differences of the gradient. |
+| `temperature` | str | `298.15` | Thermochemistry (printed with frequencies): temperatures (K), comma-separated, e.g. `298.15, 500`. |
+| `pressure` | float | `1.0` | Thermochemistry: pressure (atm). |
+| `symmetry_number` | int | `0` | Thermochemistry: rotational symmetry number. 0: from the geometry. |
+| `degeneracy` | int | `0` | Thermochemistry: degeneracy of the electronic state. 0: the spin multiplicity of the state (see Frequencies and IR spectra). |
+
 ## Resources (memory, disk, threads)
 
 | Keyword | Type / values | Default | Meaning |
@@ -184,6 +196,8 @@ Every keyword can be given as a one-line `%keyword value` or inside any
 | `nthreads` | int | `0` | Number of threads. 0: all cores of the machine. |
 | `scratch` | str |  | Scratch directory. Empty: `$BAGH_SCRATCH`, else `./bagh_scratch`. |
 | `keep_scratch` | bool | `False` | Keep scratch files after a successful run. |
+| `checkpoint` | bool | `False` | Write the checkpoint `<job name>.chk.h5` (coupled-cluster amplitudes, EOM and Fock-space roots) while running. |
+| `restart` | bool | `False` | Start from the checkpoint of an earlier run of this job. |
 
 ## Output
 

@@ -100,16 +100,7 @@ They come from the SCF of the molecule. Two other starts are possible:
   RHF or ROHF calculation can start an X2CAMF one. The numbers of inactive and active orbitals
   and the orientation of the molecule must be the same.
 
-```text
-# [Nd(H2O)8]3+: the 52 states of the 4I term of 4f3
-%casscf
-  ncas              7
-  nelecas           3
-  cas_nroots        52
-  cas_guess_charge  6
-  cas_guess_cycles  1
-end
-```
+The [last example](#a-lanthanide-complex) uses the first of these.
 
 ```{warning}
 CASSCF has many local minima. If an active orbital is not the one you want, the calculation
@@ -117,8 +108,8 @@ usually still converges, to a higher solution. Look at the active natural orbita
 output: occupations very close to 2 or 0 (spinors: 1 or 0) point to a badly chosen active
 space, and BAGH warns about them. With `symmetry auto` the number of active orbitals per irrep
 is fixed by the starting orbitals, so try other `cas_irreps`: for water with 4 electrons in 4
-orbitals (6-31G) the default is 37 mEh above `cas_irreps A1 2 B2 2`. With `symmetry none` the energy can be lower than with symmetry, because the orbitals
-may mix the irreps.
+orbitals (6-31G) the default is 37 mEh above `cas_irreps A1 2 B2 2`. With `symmetry none` the energy can be
+lower than with symmetry, because the orbitals may mix the irreps.
 ```
 
 ### The optimiser
@@ -153,6 +144,40 @@ The fine structure of an atom, with spinors:
 ```{literalinclude} ../examples/chlorine_x2camf_casscf.inp
 :language: text
 ```
+
+### A lanthanide complex
+
+The crystal-field levels of $[\mathrm{Nd(H_2O)_8}]^{3+}$, which Guo and Dutta (reference
+above, section 4.5) use to choose basis sets: 3 electrons in the 7 Kramers pairs of the $4f$ shell,
+averaged over the 52 states of the $^4I$ term. The starting spinors are those of the closed-shell $6+$ ion after one SCF iteration,
+so no spinors have to be chosen or swapped by hand.
+
+```{literalinclude} ../examples/large/neodymium_water_casscf.inp
+:language: text
+```
+
+Check in the output that the seven starting active pairs lie close together (here $-3.27$ to
+$-3.24$ Eh): these are the $4f$ spinors. All states are Kramers doublets, grouped by the $J$ of the
+free ion. Energies in cm⁻¹ from the lowest doublet of each group, with the published values (Table
+S11 there, dyallv2z/SVP):
+
+| Level | Lowest doublet (Eh) | Splittings |
+|---|---|---|
+| $^4I_{9/2}$ | −10213.443172 | 58.1, 259.3, 262.0, 309.4 |
+| published | −10213.443251 | 58.4, 260.1, 262.5, 309.0 |
+| $^4I_{11/2}$ | −10213.434757 | 43.9, 46.2, 93.9, 118.3, 221.0 |
+| published | −10213.434833 | 44.3, 45.9, 94.1, 118.2, 220.0 |
+| $^4I_{13/2}$ | −10213.426115 | 7.2, 73.6, 79.3, 134.8, 195.5, 234.8 |
+| published | −10213.426190 | 7.1, 73.5, 79.4, 134.9, 195.5, 233.7 |
+| $^4I_{15/2}$ | −10213.417375 | 58.6, 105.8, 254.8, 269.9, 315.9, 350.2, 478.5 |
+| published | −10213.417452 | 59.1, 106.2, 255.9, 271.1, 315.0, 351.6, 480.0 |
+
+The splittings agree within 1.5 cm⁻¹, the total energies within 0.1 mEh. `nucmod gaussian` matters
+for the total energy: with point nuclei it is 0.5 Eh lower, and the splittings stay the same. The
+run took about one and a half minutes with 8 threads on a Mac and 3.1 GB of memory. No fitting
+basis exists for this Nd basis set, so BAGH generates one. The run also writes
+`neodymium_water_casscf.casscf.npz`, from which `cas_guess_file` can start a calculation with a
+larger basis set.
 
 ## Cost and practical advice
 

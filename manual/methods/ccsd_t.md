@@ -136,7 +136,7 @@ Those of [CCSD](ccsd.md) (`cc_convergence`, `cc_convergence_r`, `cc_max_cycle`,
 - Memory: the amplitudes, $(ia|jk)$ and $(ia|jb)$ (spinor: $\langle ai\|jk\rangle$,
   $\langle ij\|ab\rangle$) in memory, two $v^3$ work arrays per thread, and
   $(ia|bc)$ / $\langle ia\|bc\rangle$ in memory at `incore` 5 and 4, on disk at 3 and 2
-  (read in batches of $i$: three batches at a time, as large as `maxcore` allows).
+  (read in batches of $i$: three batches at a time, as large as `maxcore` allows). $(ab|cd)$ is freed after the CCSD iterations.
 - RI and Cholesky: the factors are used in the CCSD iterations; for (T) the block
   $(ia|bc)$ is built from them ($o v^3 N_\mathrm{aux}$, small next to the
   $o^3 v^4$ of the triples): once and kept at `incore` 5 and 4, at `incore 3` row by
@@ -153,5 +153,6 @@ Those of [CCSD](ccsd.md) (`cc_convergence`, `cc_convergence_r`, `cc_max_cycle`,
 
 - Canonical Hartree-Fock orbitals only (the $f_{ia}$ terms of the disconnected
   triples are not included).
-- Gradients and dipoles: incore level 5 (everything in memory); the orbital response
-  without symmetry blocking.
+- Gradients and dipoles: the (T) terms keep $ov^3$ arrays in memory at every
+  [incore level](../gradients.md#memory-and-incore-levels); the orbital response has no
+  symmetry blocking.

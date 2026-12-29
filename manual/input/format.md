@@ -23,7 +23,7 @@ H -1.638   1.137  0.000
   **on by default**, unlike BAGH 0.x).
   A word ending in `-ri` (e.g. `cc-pvdz-ri`) sets the RI auxiliary basis
   (`auxbasis`); a word ending in `jkfit` (e.g. `ccpvdzjkfit`) sets the DF-SCF basis
-  (`jkbasis`).
+  (`jkbasis`); `AutoAux` generates both from the orbital basis.
 - **Basis sets from a file:** `%basis_file GENBAS` names a library in CFOUR's GENBAS
   format; basis names are then looked up there first (`! X2CAMF CCSD PVTZ-SO`).
   `%element_basis H cc-pvtz, Br PVTZ-SO` gives single elements their own basis.
@@ -59,6 +59,9 @@ The `%basis` block takes these words (upper or lower case; `=` after a word is a
 - **Contents of `NewGTO` and `AddGTO`:** the name of a set in quotes, shells, or both. A shell
   is its letter and number of primitives, then one line `number exponent coefficient` for
   each. `L` (or `SP`) is an s and a p shell with common exponents and two coefficients.
+- **`"AutoAux"`** as the name of a fitting set (`AuxJK "AutoAux"`, `AuxC "AutoAux"`,
+  `NewAuxCGTO Br "AutoAux" end`) generates it from the orbital basis; see
+  [Integrals](../integrals.md).
 - **One atom:** the same words without the element, after the coordinates or on the next lines.
   They win over the set of the element; `AddGTO` of the element is still added. Such atoms
   carry their number in the output (`H3`); atoms of one element with the same input share the

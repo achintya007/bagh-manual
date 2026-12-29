@@ -31,9 +31,13 @@ integral approximations and incore levels.
 | [CCSD(T)](ccsd_t.md) | CCSD with the perturbative triples correction (T). | dipole | RHF, DHF, X2CAMF, UHF: exact, ri, cd |
 | [CC3](cc3.md) | Coupled cluster with iterative approximate triples (CC3), triples built on the fly. | [polarisability](../properties.md#lr-cc3) (ground) | - |
 | [CCSDT](ccsdt.md) | Coupled cluster with full triples (CCSDT), unique triples amplitudes stored. | - | - |
+| [CCSDT(Q)](ccsdt_q.md) | CCSDT with the perturbative quadruples correction (Q). | - | - |
 | [EE-ADC(2)](adc2.md) | Folded ADC(2) excitation energies (RHF: singlets or triplets), with oscillator strengths; CVS for core excitations; double-hybrid functionals (RKS). | dipole, [polarisability](../properties.md#adc2-and-ee-quccsd-polarisabilities) (ground, excited) | RHF, RKS, DHF, X2CAMF, UHF: exact, ri, cd<br>(excited state `grad_root`) |
-| [IP-ADC(2)](adc2.md) | Folded ADC(2) ionisation energies with pole strengths; CVS for core ionisation. | - | RHF, DHF, X2CAMF, UHF: exact, ri, cd<br>(ionised state `grad_root`) |
-| [EA-ADC(2)](adc2.md) | Folded ADC(2) electron attachment energies with pole strengths. | - | RHF, DHF, X2CAMF, UHF: exact, ri, cd<br>(attached state `grad_root`) |
+| [IP-ADC(2)](adc2.md) | Folded ADC(2) ionisation energies with pole strengths; CVS for core ionisation. | dipole | RHF, DHF, X2CAMF, UHF: exact, ri, cd<br>(ionised state `grad_root`) |
+| [EA-ADC(2)](adc2.md) | Folded ADC(2) electron attachment energies with pole strengths. | dipole | RHF, DHF, X2CAMF, UHF: exact, ri, cd<br>(attached state `grad_root`) |
+| [SOS-EE-ADC(2)](adc2.md) | Folded SOS-ADC(2) excitation energies (singlets or triplets) with oscillator strengths, O(N^4) by Laplace transform. | - | - |
+| [SOS-IP-ADC(2)](adc2.md) | Folded SOS-ADC(2) ionisation energies with pole strengths, O(N^4) by Laplace transform. | - | - |
+| [SOS-EA-ADC(2)](adc2.md) | Folded SOS-ADC(2) electron attachment energies with pole strengths, O(N^4) by Laplace transform. | - | - |
 | [DEA-ADC(2)](adc2.md) | Folded ADC(2) double electron attachment energies (2p, 3p1h; strict second order, spin orbitals; RHF through its spin orbitals). | - | - |
 | [QUCCSD](quccsd.md) | Quadratic unitary coupled cluster with singles and doubles. | dipole (unrelaxed) | - |
 | [EE-QUCCSD](quccsd.md) | Excitation energies from the qUCCSD-based polarization propagator (RHF: singlets or triplets); properties and linear response through the ADC(2) ISR. | dipole (unrelaxed), [polarisability](../properties.md#adc2-and-ee-quccsd-polarisabilities) (ground, excited) | - |
@@ -54,6 +58,8 @@ integral approximations and incore levels.
 | [DIP-IHFSCCSDT](fscc.md) | Intermediate-Hamiltonian Fock-space CCSDT double ionisation energies (2h, 3h1p). | - | - |
 | [DIP-STEOM-CCSDT](fscc.md) | Similarity-transformed EOM-CCSDT double ionisation energies (2h, 3h1p). | - | - |
 | [EE-EOM-CC3](eom_cc3.md) | Equation-of-motion CC3 excitation energies (RHF: singlets or triplets), triples built on the fly. | - | - |
+| [IP-EOM-CC3](eom_cc3.md) | Equation-of-motion CC3 ionisation energies (1h, 2h1p, 3h2p), triples built on the fly. | - | - |
+| [EA-EOM-CC3](eom_cc3.md) | Equation-of-motion CC3 electron attachment energies (1p, 2p1h, 3p2h), triples built on the fly. | - | - |
 | [EE-EOM-CCSDT](ccsdt.md) | Equation-of-motion CCSDT excitation energies (spin orbitals). | - | - |
 | [IP-EOM-CCSDT](ccsdt.md) | Equation-of-motion CCSDT ionisation energies (1h, 2h1p, 3h2p). | - | - |
 | [EA-EOM-CCSDT](ccsdt.md) | Equation-of-motion CCSDT electron attachment energies (1p, 2p1h, 3p2h). | - | - |
@@ -66,24 +72,28 @@ integral approximations and incore levels.
 | Method | References | Integrals | Incore levels |
 |---|---|---|---|
 | HF | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri | - |
-| [CIS](cis.md) | RHF, DHF, X2CAMF, UHF | exact, ri | 5 |
+| [CIS](cis.md) | RHF, DHF, X2CAMF, UHF | exact, ri | 3, 4, 5 |
 | [CASSCF](casscf.md) | RHF, ROHF, X2CAMF | ri, cd | 5 |
 | [MP2](mp2.md) | RHF, DHF, X2CAMF, X2CAMF-KS, UHF, ROHF | exact, ri, cd | 2, 3, 4, 5 |
 | [CCSD](ccsd.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 2, 3, 4, 5 |
 | [CCSD(T)](ccsd_t.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 2, 3, 4, 5 |
 | [CC3](cc3.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 5, 4, 3, 2 |
 | [CCSDT](ccsdt.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4 |
+| [CCSDT(Q)](ccsdt_q.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 5, 4 |
 | [EE-ADC(2)](adc2.md) | RHF, RKS, DHF, X2CAMF, UHF | exact, ri, cd | 3, 4, 5 |
 | [IP-ADC(2)](adc2.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 3, 4, 5 |
 | [EA-ADC(2)](adc2.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 3, 4, 5 |
+| [SOS-EE-ADC(2)](adc2.md) | RHF | ri, cd | 5 |
+| [SOS-IP-ADC(2)](adc2.md) | RHF | ri, cd | 5 |
+| [SOS-EA-ADC(2)](adc2.md) | RHF | ri, cd | 2, 5 |
 | [DEA-ADC(2)](adc2.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 5, 4 |
 | [QUCCSD](quccsd.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 5, 3 |
 | [EE-QUCCSD](quccsd.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 5, 3 |
-| [EE-EOM-CCSD](eom_ccsd.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5 |
-| [IP-EOM-CCSD](eom_ccsd.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5 |
-| [EA-EOM-CCSD](eom_ccsd.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5 |
-| [DIP-EOM-CCSD](eom_ccsd.md) | DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5 |
-| [DEA-EOM-CCSD](eom_ccsd.md) | DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5 |
+| [EE-EOM-CCSD](eom_ccsd.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4, 3 |
+| [IP-EOM-CCSD](eom_ccsd.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4, 3 |
+| [EA-EOM-CCSD](eom_ccsd.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4, 3 |
+| [DIP-EOM-CCSD](eom_ccsd.md) | DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4, 3 |
+| [DEA-EOM-CCSD](eom_ccsd.md) | DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4, 3 |
 | [EE-IHFSCCSD](fscc.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5 |
 | [EE-STEOM-CCSD](fscc.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5 |
 | [DIP-IHFSCCSD](fscc.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5 |
@@ -96,6 +106,8 @@ integral approximations and incore levels.
 | [DIP-IHFSCCSDT](fscc.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5, 4 |
 | [DIP-STEOM-CCSDT](fscc.md) | RHF, DHF, X2CAMF | exact, ri, cd | 5, 4 |
 | [EE-EOM-CC3](eom_cc3.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 5, 4, 3, 2 |
+| [IP-EOM-CC3](eom_cc3.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 5, 4, 3, 2 |
+| [EA-EOM-CC3](eom_cc3.md) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | 5, 4, 3, 2 |
 | [EE-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4 |
 | [IP-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4 |
 | [EA-EOM-CCSDT](ccsdt.md) | RHF, DHF, X2CAMF, UHF, ROHF | exact, ri, cd | 5, 4 |
@@ -127,6 +139,7 @@ ccsd
 ccsd_t
 cc3
 ccsdt
+ccsdt_q
 adc2
 double_hybrids
 quccsd

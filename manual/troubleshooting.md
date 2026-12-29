@@ -40,6 +40,12 @@ Write the functional as a global one (`%xc 0.5*HF+0.5*PBE,0.75*P86`) and give th
 separation with `dh_mu`. "dh_mu needs a functional and a coefficient of HF ..." means that `xc`
 has no exact exchange or no DFT part.
 
+## "... roots lie below the lowest 2h1p / 1h2p energy"
+
+SOS-IP-ADC(2) and SOS-EA-ADC(2) find only roots below the lowest energy of their doubles, where
+the Laplace transform of the denominators exists; the others are left out. Use IP-ADC(2) or
+EA-ADC(2) for higher roots.
+
 ## "dh_laplace ..."
 
 The $O(N^4)$ algorithm needs a functional without same-spin terms (`%dh_ss 0`, or

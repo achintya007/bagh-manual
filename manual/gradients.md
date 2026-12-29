@@ -8,6 +8,37 @@ geometries with them.
 | `energy` (default) | | energies only |
 | `gradient` | `GRAD` | energy and nuclear gradient $dE/dR$ at the input geometry |
 | `geomopt` | `GEOMOPT` or `OPT` | geometry optimisation (minimum) |
+| `frequencies`, `opt_freq` | `FREQ`, `OPT FREQ` | harmonic frequencies and IR intensities, see [Frequencies and IR spectra](frequencies.md) |
+
+## Memory and incore levels
+
+The level is chosen from `maxcore`, as for energies; `incore` sets it. All levels give the
+same gradient and dipole moments.
+
+| `incore` | Exact integrals | RI, Cholesky |
+|---|---|---|
+| 5 | with symmetry: all integrals in memory, the density and its half back-transformation as at level 4; without: everything in memory, also the back-transformed density ($n^4$) | everything in memory |
+| 4 | $(ab\|cd)$ and the half back-transformed density on disk; the density is kept in blocks, its $v^4$ part as amplitudes; derivative integrals in batches of shells | as 5; EOM-CCSD: the Davidson space on disk |
+| 3 | also $(ia\|bc)$ and the $ov^3$ part of the density on disk | integrals with three virtual indices on disk |
+| 2 | also the $o^2v^2$ integrals and the DIIS history (CCSD, CCSD(T)) | the same as for exact integrals |
+
+CIS: levels 5 to 3, see [its page](methods/cis.md#memory). MP2 has no $v^4$ integrals: level 3 drops the $(pa|jb)$ block and builds the orbital-response
+terms from batches. The (T) terms keep $ov^3$ arrays in memory at every level, and
+so do some terms with spinors. The factors $L^P_{pq}$ of RI and Cholesky runs stay in memory.
+
+Benzene, 6-31G, CCSD gradient, frozen core, exact integrals, 4 threads on a laptop
+(largest memory of the CCSD, $\Lambda$ and density steps / time of the run):
+
+| `incore` | with symmetry | without symmetry |
+|---|---|---|
+| 5 | 34 MB / 10.3 s | 499 MB / 17.5 s |
+| 4 | 30 MB / 11.7 s | 181 MB / 12.7 s |
+| 3 | 18 MB / 12.1 s | 165 MB / 13.2 s |
+| 2 | 17 MB / 12.7 s | - |
+
+The SCF and the Python process are not in these numbers. The two-electron integrals of the SCF
+are freed before a correlated method starts; a gradient makes them again for the orbital
+response, if they fit in `maxcore`.
 
 ## Which methods have gradients
 
@@ -15,16 +46,16 @@ geometries with them.
 | Method | References | Integrals | Incore levels |
 |---|---|---|---|
 | HF | RHF, DHF, X2CAMF, UHF | RHF: exact, ri<br>DHF: exact, ri<br>X2CAMF: exact, ri<br>UHF: exact, ri | - |
-| CIS | RHF, DHF, X2CAMF, UHF | RHF: exact, ri<br>DHF: exact, ri<br>X2CAMF: exact, ri<br>UHF: exact, ri | 5 |
-| MP2 | RHF, DHF, X2CAMF, X2CAMF-KS, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>X2CAMF-KS: exact, ri, cd<br>UHF: exact, ri, cd | 4, 5 |
-| CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
-| CCSD(T) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
-| EE-ADC(2) | RHF, RKS, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>RKS: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
-| IP-ADC(2) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
-| EA-ADC(2) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
-| EE-EOM-CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
-| IP-EOM-CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
-| EA-EOM-CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5 |
+| CIS | RHF, DHF, X2CAMF, UHF | RHF: exact, ri<br>DHF: exact, ri<br>X2CAMF: exact, ri<br>UHF: exact, ri | 5, 4, 3 |
+| MP2 | RHF, DHF, X2CAMF, X2CAMF-KS, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>X2CAMF-KS: exact, ri, cd<br>UHF: exact, ri, cd | 5, 4, 3 |
+| CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5, 4, 3, 2 |
+| CCSD(T) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5, 4, 3, 2 |
+| EE-ADC(2) | RHF, RKS, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>RKS: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5, 4, 3 |
+| IP-ADC(2) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5, 4, 3 |
+| EA-ADC(2) | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5, 4, 3 |
+| EE-EOM-CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5, 4, 3 |
+| IP-EOM-CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5, 4, 3 |
+| EA-EOM-CCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | 5, 4, 3 |
 <!-- END GENERATED -->
 
 With an RHF reference both Hamiltonians work (`nonrel` and `sfx2c1e`). Frozen
@@ -39,8 +70,9 @@ two-particle response densities from $T$ and $\Lambda$ (closed-shell formulas as
 in pyscf). The orbital response and the derivative integrals are those of MP2,
 with the full two-particle density over the active orbitals: its back-transformation
 to the AO basis needs $n^4$ numbers and the derivative integrals of one atom
-$3\,n_A n^3$, so this is for small and medium molecules. Everything is in memory
-(incore level 5). The analytic gradient agrees with four-point finite differences
+$3\,n_A n^3$, so this is for small and medium molecules. That is at `incore 5`
+without symmetry; with symmetry, and at the lower levels, these arrays are on disk or never formed
+([Memory](#memory-and-incore-levels)). The analytic gradient agrees with four-point finite differences
 of BAGH energies to about $5\times10^{-9}\ E_h/a_0$. The same densities give the
 CCSD dipole moments ([Properties](properties.md)).
 
@@ -145,8 +177,8 @@ HF and MP2 gradients above (two-component: the scalar parts of the spinors;
 four-component: the large and small components, and the negative-energy
 rotations). As for RHF, RI and Cholesky never form an array with four virtual
 indices. For CCSD(T) the (T) terms are built one occupied index at a time (six
-$o^2v^3$ complex arrays); see [CCSD(T)](methods/ccsd_t.md). Everything is in
-memory (incore level 5).
+$o^2v^3$ complex arrays); see [CCSD(T)](methods/ccsd_t.md). Lower
+incore levels: [Memory](#memory-and-incore-levels).
 
 Checked (water/cc-pVDZ, frozen core) against four-point finite differences of
 BAGH energies: X2CAMF and DHF, CCSD and CCSD(T), exact and RI, within
@@ -246,7 +278,7 @@ form an array with four virtual indices.
 A run costs the CCSD amplitudes, the Davidson iterations for all roots, the left
 eigenvectors, one set of $\Lambda$-like equations and the densities. With `symmetry auto` all
 of these run in symmetry blocks; the orbital response and the derivative integrals do not.
-Everything is in memory (incore level 5).
+Lower incore levels: [Memory](#memory-and-incore-levels).
 
 With an X2CAMF or DHF reference every IP or EA state is a Kramers pair; the densities are
 averaged over the pair, as for ADC(2), and `nroots` must include the partner of `grad_root`.
@@ -389,13 +421,13 @@ entry (see [Results file](results_file.md)).
 
 ## Limitations
 
-- Minima only (no transition states, constraints or frequencies yet).
+- Minima only (no transition states or constraints).
 - RHF, X2CAMF (for the `x2c_type` levels above) and DHF (Dirac-Coulomb): HF, MP2,
   CCSD and CCSD(T) (HF: exact and RI integrals; the others also Cholesky).
 - ADC(2): EE with RHF singlets and triplets and spinor references (X2CAMF, DHF),
   exact, RI or Cholesky; IP and EA with RHF (doublets) and spinor references. No CVS.
-- MP2 gradients with exact integrals keep all integral blocks in memory (incore levels 5
-  and 4). With `DF` or `CD` (C++) the amplitudes are built in batches of occupied orbitals;
+- MP2 gradients with exact integrals keep $(ia|jb)$ and the amplitudes in memory at every
+  level. With `DF` or `CD` (C++) the amplitudes are built in batches of occupied orbitals;
   only the three-index factors are in memory;
   exact and Cholesky gradients compute the derivative integrals one atom at a
   time as four-index blocks (about $3\,n_A n^3$ numbers for an atom with $n_A$ of

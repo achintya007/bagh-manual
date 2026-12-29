@@ -27,7 +27,7 @@ auxiliary functions (`naux`).
 [Visualising orbitals](visualisation.md)) and, for geometry optimisations, the
 trajectory `<job>.opt.xyz`.
 
-`input.task` is `energy`, `gradient`, `geomopt` or `finite_field`; `input.efield` the
+`input.task` is `energy`, `gradient`, `geomopt`, `frequencies`, `opt_freq` or `finite_field`; `input.efield` the
 field of keyword `efield` (a.u.). With `task gradient` (and for the
 last cycle of `task geomopt`) each result has `gradient`: the nuclear gradient
 $dE/dR$ in hartree/bohr, one `[x, y, z]` row per atom in input order (in the
@@ -49,6 +49,31 @@ there are also `alpha_isr` (the response without it), `alpha_isr_static` and
 ```
 
 with `scf` and `results` those of the final geometry.
+
+`task frequencies` and `task opt_freq` add
+
+```text
+"vibrations": {"wavenumbers": [...], "ir_intensities": [...], "reduced_masses": [...],
+               "force_constants": [...], "zero_point_energy": ..., "normal_modes": [[[...]]],
+               "masses": [...], "geometry_angstrom": [["O", x, y, z], ...],
+               "hessian": [[...]], "dipole_derivatives": [[...]], "linear": false,
+               "step": 0.005, "displaced_calculations": 8, "suspect_calculations": [],
+               "point_group": "C2v", "operations": 4, "max_gradient": ...,
+               "hessian_asymmetry": ..., "rigid_motion_wavenumbers": [...],
+               "thermochemistry": {"electronic_energy": ..., "symmetry_number": 2,
+                                   "degeneracy": 1, "conditions": [{"temperature": 298.15,
+                                   "pressure": 1.0, "internal_energy": ..., "enthalpy": ...,
+                                   "entropy": ..., "gibbs_energy": ..., ...}]}}
+```
+
+with frequencies in cm⁻¹ (imaginary ones negative), intensities in km/mol, masses in amu, force
+constants in mdyn/Å and the zero-point energy in hartree. `normal_modes` is
+`[mode][atom][x, y, z]`, Cartesian displacements normalised to 1. `hessian`
+($3N\times3N$, $E_h/a_0^2$) and `dipole_derivatives` ($3N\times3$, $e$; one row per
+nuclear coordinate) are in the input frame, before the projection. `suspect_calculations` lists
+displaced calculations whose energy and gradient disagree. `scf` and `results` are those of the
+undisplaced geometry. `thermochemistry.conditions` has one entry per temperature (K, atm;
+energies in hartree, entropies and `heat_capacity_cv` in hartree/K). See [Frequencies and IR spectra](frequencies.md).
 
 `task finite_field` adds
 

@@ -25,7 +25,7 @@ $$
 for RHF with $c\,(ia|jb) - (ij|ab)$ in place of the antisymmetrised integral, $c = 2$ for
 singlets and 0 for triplets. The two-electron part is computed directly from the atomic
 orbital integrals: one Coulomb and exchange build of a transition density per vector, with
-the integrals of the SCF. No integrals are transformed or stored for CIS.
+the integrals of the SCF. No integrals are transformed for CIS.
 
 The gradient is that of the total energy $E_{\mathrm{HF}} + \omega$ of root `grad_root`. CIS
 is variational in $\mathbf b$, so only the orbitals respond: one set of Z-vector equations.
@@ -41,7 +41,7 @@ is variational in $\mathbf b$, so only the orbitals respond: one set of Z-vector
 | References | RHF, DHF, X2CAMF, UHF |
 | Hamiltonians | RHF: nonrel, sfx2c1e<br>DHF: dirac-coulomb<br>X2CAMF: x2camf, x2camf_sd, x2camf_axr, x2camf_au, x2cmp, sfmp, x2cmp_x1e, dirac_amf, cq_amf, 1e_amf, atm_fock, atm_x2e, 1e, sf1e<br>UHF: nonrel, sfx2c1e |
 | Integrals | RHF: exact, ri<br>DHF: exact, ri<br>X2CAMF: exact, ri<br>UHF: exact, ri |
-| Incore levels | 5 |
+| Incore levels | 3, 4, 5 |
 | Properties | dipole |
 | Analytic gradients | RHF: exact, ri<br>DHF: exact, ri<br>X2CAMF: exact, ri<br>UHF: exact, ri |
 | Symmetry | symmetry kernel<br>RHF: exact, ri<br>DHF: exact, ri<br>X2CAMF: exact, ri<br>UHF: exact, ri<br>(others: symmetry-adapted orbitals, C1) |
@@ -50,6 +50,21 @@ is variational in $\mathbf b$, so only the orbitals respond: one set of Z-vector
 `DF` uses the density fitting of the SCF (`jkbasis`) for CIS as well; there is no correlation
 auxiliary basis. With DHF and `gaunt` or `breit` the CIS energies contain that interaction
 as the SCF does; gradients are not available then.
+
+## Memory
+
+CIS stores no transformed integrals. The [incore level](../run_settings.md) is chosen from
+`maxcore`, or set with `incore`; all levels give the same energies and gradients:
+
+- `incore 5`: the Davidson space and the two-electron integrals of the SCF in memory, the
+  latter if they fitted there in the SCF;
+- `incore 4`: the Davidson space on disk; no two-electron integrals of the SCF in memory.
+  Exact integrals are computed again in every step, the `DF` factors are read from disk;
+- `incore 3`: also the three-index arrays of the `DF` gradient on disk, which are its largest,
+  and Coulomb and exchange matrices of fewer vectors at a time.
+
+Water, cc-pVTZ, gradient: with `DF` the largest memory is 37 MB at level 5 and 13 MB at level 3
+in the same time; with exact integrals 14 MB at level 5 and 3 MB at level 4, in twice the time.
 
 ## Keywords used
 

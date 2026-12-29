@@ -23,9 +23,16 @@ BAGH is not open source. To obtain it, register and accept the licence agreement
 which allows academic, non-commercial use. The program and its download link may
 not be passed on to others. Commercial use requires a separate licence.
 
-To request a licence, write to <achintya@chem.iitb.ac.in>. The download folder is on
-Google Drive and opens only for the Google account you register with, so register
-with the address of that account.
+1. Sign in to the Google account you want to use for the download, and fill in the
+   [registration form](https://docs.google.com/forms/d/1WHoTwv9bWcXqVRvakSsn-tJl-ZFe6QZADy60LOW4K2Y/viewform).
+   It contains the full licence agreement.
+2. A PDF copy of the agreement is sent to you by email.
+3. Registrations are checked by hand. Once yours is approved, you receive a second
+   email with the download link.
+
+The download folder is on Google Drive and opens only for the account you registered
+with. For a commercial licence or questions about registration, write to
+<achintya@chem.iitb.ac.in>.
 
 ## Installing
 
@@ -85,7 +92,9 @@ and the output.
 - Install BAGH in a directory that all compute nodes can read. One copy is enough
   for all users covered by the licence.
 - BAGH uses **all cores of the machine** unless the input says otherwise. Set
-  `nthreads` to the number of cores you requested from the queue.
+  `nthreads` to the number of cores you requested from the queue, and limit the
+  linear-algebra library too (`OPENBLAS_NUM_THREADS` or `MKL_NUM_THREADS`,
+  see [Run settings](run_settings.md#threads-nthreads)).
 - Set `maxcore` to fit the memory you requested, and put `scratch` on a fast local
   disk (see [Run settings](run_settings.md)).
 
@@ -98,6 +107,7 @@ A SLURM job script for a calculation with `%nthreads 8` in the input:
 #SBATCH --cpus-per-task=8
 
 export PATH="$HOME/bagh-1.0.0-linux-x86_64/bin:$PATH"
+export OPENBLAS_NUM_THREADS=$SLURM_CPUS_PER_TASK
 bagh water_mp2.inp > water_mp2.out
 ```
 

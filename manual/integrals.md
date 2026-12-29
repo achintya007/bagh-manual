@@ -20,12 +20,19 @@ $(pq|rs) \approx \sum_P L^P_{pq} L^P_{rs}$. BAGH offers two ways to make the fac
   of auxiliary functions, and prints a warning for stand-ins and generated sets;
   the same information is in the results file under `scf.auxiliary_basis`.
   Give both explicitly when results must be reproducible across program versions.
+- **AutoAux** (`! MP2 dyall-v2z RI AutoAux`, or `AuxC "AutoAux"` and `AuxJK "AutoAux"` in the
+  `%basis` block) generates the fitting set of each element from its orbital basis, by ORCA's
+  recipe (G. L. Stoychev, A. A. Auer, F. Neese, *J. Chem. Theory Comput.* **13**, 554 (2017)).
+  It is used only when asked for, and is meant for orbital bases without a fitting set of
+  their own, such as the Dyall bases. The sets are larger than the automatic even-tempered
+  ones and usually more accurate, above all for heavier elements.
 - **CD** needs no auxiliary basis: vectors are added until the largest remaining
   diagonal integral is below `cd_threshold`, so the error is controlled by one
   number and goes to zero as the threshold is tightened. At most $10\,n_\mathrm{AO}$
   vectors are made (as in BAGH 0.x); for very tight thresholds BAGH stops and asks
-  for a larger `cd_threshold`. The Cholesky vectors are identical to those of
-  BAGH 0.x.
+  for a larger `cd_threshold`. Without symmetry the Cholesky vectors are
+  identical to those of BAGH 0.x; with symmetry the symmetry images of every pivot are
+  added too, so there are slightly more vectors.
 
 ## Where the 3-centre factors are kept
 

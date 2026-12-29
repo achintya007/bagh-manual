@@ -21,7 +21,9 @@ integrals are computed).
 | MP2 | RHF, DHF, X2CAMF, X2CAMF-KS, UHF | exact, ri, cd | unrelaxed, relaxed |
 | CCSD | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
 | CCSD(T) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
-| EE-ADC(2) | RHF, RKS | exact, ri, cd | unrelaxed, relaxed |
+| EE-ADC(2) | RHF, RKS, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
+| IP-ADC(2) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
+| EA-ADC(2) | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
 | QUCCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | unrelaxed |
 | EE-QUCCSD | RHF, DHF, X2CAMF, UHF | RHF: exact, ri, cd<br>DHF: exact, ri, cd<br>X2CAMF: exact, ri, cd<br>UHF: exact, ri, cd | unrelaxed |
 | EE-EOM-CCSD | RHF, DHF, X2CAMF, UHF | exact, ri, cd | unrelaxed, relaxed |
@@ -358,7 +360,7 @@ ground state and all states of `polar_states`.
 - The output gives both static values and the asymmetry of $d\mu_c/dF_d$, a measure of the
   numerical error. A state with a large hyperpolarisability needs a smaller `polar_step`.
 - The calculations in the field run without symmetry and need the memory of the
-  [gradient](gradients.md) at incore level 5.
+  [gradient](gradients.md#memory-and-incore-levels) at the chosen incore level.
 - The relaxed values agree with second derivatives of the energies to $3\times10^{-5}$ a.u.
   (water and HNO, STO-3G; ground state and lowest excited state).
 

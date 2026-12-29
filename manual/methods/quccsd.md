@@ -21,7 +21,7 @@ the C++ kernel (closed shell and spinors): one BLAS contraction per term, with t
 terms that depend only on the integrals (and, in the Davidson, on the amplitudes)
 computed once.
 
-With a symmetry-adapted reference (`symmetry auto`, the default; Abelian point groups
+With a symmetry-adapted reference (`symmetry auto`; the default is `none`; Abelian point groups
 for RHF, their double groups for DHF and X2CAMF) the same programs run on
 block-sparse tensors, keeping only the blocks the point group allows. EE-qUCCSD then
 solves one irrep (double-group irrep for spinors) at a time and reports the lowest
